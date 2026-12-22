@@ -1,6 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getAllIncidents, createIncident, getDashboardStats, filterIncidents, Incident } from '@/lib/data';
+import {
+  getAllIncidents,
+  createIncident,
+  getDashboardStats,
+  filterIncidents,
+  updateIncident,
+  Incident,
+  getAllIncidentsPublic,
+  getDashboardStatsPublic,
+  filterIncidentsPublic,
+} from '@/lib/supabase/data-access';
 import { HazardCategory, IncidentStatus, UrgencyLevel } from '@/types';
+import { requireAdminAuth, checkRateLimit, getClientIdentifier } from '@/lib/admin-auth';
 
 export async function GET(request: NextRequest) {
   try {
@@ -8,8 +19,13 @@ export async function GET(request: NextRequest) {
     const action = searchParams.get('action');
 
     if (action === 'stats') {
-      const stats = getDashboardStats();
-      return NextResponse.json(stats);
+      // Use public client - only exposes verified incident counts
+      const stats = await getDashboardStatsPublic();
+      return NextResponse.json(stats, {
+        headers: {
+          'Cache-Control': 'public, max-age=30, stale-while-revalidate=60',
+        },
+      });
     }
 
     // Filter parameters
@@ -23,10 +39,11 @@ export async function GET(request: NextRequest) {
     // Split comma-separated status values (e.g., "PENDING,UNDER_VERIFICATION,AI_PROCESSING")
     const statusFilter = statusParam ? statusParam.split(',').map(s => s.trim() as IncidentStatus) : undefined;
 
-    let incidents = filterIncidents({
+    // Use public client - RLS ensures only VERIFIED incidents are returned
+    let incidents = await filterIncidentsPublic({
       hazardCategory: hazardCategory || undefined,
       urgency: urgency || undefined,
-      status: statusFilter?.length === 1 ? statusFilter[0] : undefined, // Single status for simple filter
+      status: statusFilter?.length === 1 ? statusFilter[0] : undefined,
       province: province || undefined,
       district: district || undefined,
     });
@@ -49,6 +66,19 @@ export async function GET(request: NextRequest) {
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limiting for public incident creation
+    const clientId = getClientIdentifier(request);
+    const rateLimit = checkRateLimit(clientId, 10, 60000); // 10 requests per minute
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        { error: 'Rate limit exceeded. Please try again later.' },
+        {
+          status: 429,
+          headers: { 'Retry-After': String(rateLimit.retryAfter || 60) }
+        }
+      );
+    }
+
     const body = await request.json();
 
     // Validate required fields
@@ -76,12 +106,13 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Severity must be between 1 and 5' }, { status: 400 });
     }
 
-    const incident = createIncident({
+    // SECURITY: Force status to PENDING - public users cannot set VERIFIED or other statuses
+    const incident = await createIncident({
       title: body.title,
       description: body.description,
       hazardCategory: body.hazardCategory,
       severity: body.severity,
-      status: body.status || 'PENDING',
+      status: 'PENDING', // Always PENDING for public submissions
       urgency: body.urgency || 'MODERATE',
       latitude: body.latitude,
       longitude: body.longitude,
@@ -105,6 +136,12 @@ export async function POST(request: NextRequest) {
 
 export async function PATCH(request: NextRequest) {
   try {
+    // Admin authorization required for updates
+    const auth = requireAdminAuth(request);
+    if (!auth.authorized) {
+      return NextResponse.json({ error: auth.error }, { status: 401 });
+    }
+
     const body = await request.json();
     const { id, ...updates } = body;
 
@@ -129,9 +166,7 @@ export async function PATCH(request: NextRequest) {
       updates.verifiedAt = new Date().toISOString();
     }
 
-    // Import updateIncident function
-    const { updateIncident } = await import('@/lib/data');
-    const updatedIncident = updateIncident(id, updates);
+    const updatedIncident = await updateIncident(id, updates);
 
     if (!updatedIncident) {
       return NextResponse.json({ error: 'Incident not found' }, { status: 404 });

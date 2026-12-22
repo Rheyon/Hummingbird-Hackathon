@@ -8,7 +8,6 @@ import { IncidentForm } from '@/components/incidents/IncidentForm';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Button, LinkButton } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { clsx } from 'clsx';
 
 interface AIAnalysisResult {
   classification?: {
@@ -40,6 +39,7 @@ export default function ReportPage() {
   const [submittedIncident, setSubmittedIncident] = useState<any>(null);
   const [aiResults, setAiResults] = useState<AIAnalysisResult | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const t = {
     title: language === 'ne' ? 'घटना रिपोर्ट गर्नुहोस्' : 'Report Incident',
@@ -58,11 +58,26 @@ export default function ReportPage() {
     demoNotice: language === 'ne'
       ? 'डेमो मोड: AI विश्लेषण FreeLLMAPI (स्थानीय LLM) प्रयोग गर्दछ। वास्तविक तथ्यांकहरू भिन्न हुन सक्छन्।'
       : 'Demo Mode: AI analysis uses FreeLLMAPI (local LLM). Actual results may differ.',
+    // New translations for improved states
+    incidentReported: language === 'ne' ? 'घटना सफलतापूर्वक रिपोर्ट भयो!' : 'Incident Reported Successfully!',
+    incidentId: language === 'ne' ? 'घटना ID' : 'Incident ID',
+    status: language === 'ne' ? 'स्थिति' : 'Status',
+    unverifiedNotice: language === 'ne'
+      ? 'यो रिपोर्ट हाल नै पेश भयोको छ र मानव सत्यापन बाँकी छ। आधिकारिक प्रतिक्रिया र तथ्यांकहरू सत्यापनपछि अद्यावधिक हुनेछन्।'
+      : 'This report has been submitted and is pending human verification. Official response and data will be updated after verification.',
+    aiAnalysisNotice: language === 'ne'
+      ? 'तलको AI विश्लेषण प्रारम्भिक स्वचालित मूल्यांकन हो। यो आधिकारिक सत्यापनको विकल्प छैन।'
+      : 'The AI analysis below is a preliminary automated assessment. It does not replace official verification.',
+    submitting: language === 'ne' ? 'पेश गर्दै...' : 'Submitting...',
+    submitFailed: language === 'ne' ? 'रिपोर्ट पेश गर्न असफल भयो। कृपया फेरि प्रयास गर्नुहोस्।' : 'Failed to submit report. Please try again.',
+    tryAgain: language === 'ne' ? 'फेरि प्रयास गर्नुहोस्' : 'Try Again',
+    analyzing: language === 'ne' ? 'विश्लेषण गर्दै...' : 'Analyzing...',
   };
 
   const handleSubmit = async (data: IncidentFormData) => {
     setIsLoading(true);
     setAiResults(null);
+    setSubmitError(null);
 
     try {
       // Submit incident
@@ -71,6 +86,11 @@ export default function ReportPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
       });
+
+      if (!response.ok) {
+        const errorData = await response.json().catch(() => ({}));
+        throw new Error(errorData.message || 'Failed to submit incident');
+      }
 
       const incident = await response.json();
       setSubmittedIncident(incident);
@@ -81,6 +101,7 @@ export default function ReportPage() {
       await runAIAnalysis(incident, data);
     } catch (error) {
       console.error('Failed to submit:', error);
+      setSubmitError(t.submitFailed);
       throw error;
     } finally {
       setIsLoading(false);
@@ -163,6 +184,7 @@ export default function ReportPage() {
     setSubmitSuccess(false);
     setSubmittedIncident(null);
     setAiResults(null);
+    setSubmitError(null);
   };
 
   if (submitSuccess && submittedIncident) {
@@ -216,23 +238,38 @@ export default function ReportPage() {
         </div>
 
         <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          {/* Success Message */}
+          {/* Success Message with Unverified Notice */}
           <Card variant="elevated" padding="lg" className="mb-8 border-l-4 border-green-500">
-            <CardContent className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center flex-shrink-0">
-                <svg className="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
+            <CardContent className="space-y-4">
+              <div className="flex items-start gap-4">
+                <div className="w-12 h-12 bg-green-100 dark:bg-green-900/30 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                  <svg className="w-6 h-6 text-green-600 dark:text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold text-green-800 dark:text-green-200">
+                    {t.incidentReported}
+                  </h3>
+                  <p className="text-green-700 dark:text-green-300 mt-1">
+                    {t.incidentId}: {submittedIncident.id} | {t.status}: {submittedIncident.status}
+                  </p>
+                </div>
               </div>
-              <div>
-                <h3 className="text-lg font-semibold text-green-800 dark:text-green-200">
-                  {language === 'ne' ? 'घटना सफलतापूर्वक रिपोर्ट भयो!' : 'Incident Reported Successfully!'}
-                </h3>
-                <p className="text-green-700 dark:text-green-300 mt-1">
-                  {language === 'ne'
-                    ? `घटना ID: ${submittedIncident.id} | स्थिति: ${submittedIncident.status}`
-                    : `Incident ID: ${submittedIncident.id} | Status: ${submittedIncident.status}`}
-                </p>
+
+              {/* Unverified Notice - Prominent */}
+              <div className="p-4 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg flex items-start gap-3" role="alert">
+                <svg className="w-5 h-5 text-amber-600 dark:text-amber-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+                <div>
+                  <p className="font-medium text-amber-800 dark:text-amber-200">
+                    {language === 'ne' ? 'महत्त्वपूर्ण सूचना' : 'Important Notice'}
+                  </p>
+                  <p className="text-amber-700 dark:text-amber-300 mt-1 text-sm">
+                    {t.unverifiedNotice}
+                  </p>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -240,12 +277,24 @@ export default function ReportPage() {
           {/* AI Analysis Results */}
           {aiResults && (
             <section className="mb-8">
-              <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                  <svg className="w-6 h-6 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                  </svg>
+                  {t.aiAnalysis}
+                </h2>
+              </div>
+
+              {/* AI Analysis Disclaimer */}
+              <div className="p-3 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg mb-6 flex items-start gap-3" role="note">
+                <svg className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                {t.aiAnalysis}
-              </h2>
+                <p className="text-blue-700 dark:text-blue-300 text-sm">
+                  {t.aiAnalysisNotice}
+                </p>
+              </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {/* Classification */}
@@ -466,6 +515,35 @@ export default function ReportPage() {
       </div>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Error State - Form Level */}
+        {submitError && (
+          <div
+            className="mb-6 p-4 bg-danger-50 dark:bg-danger-900/20 border border-danger-200 dark:border-danger-800 rounded-lg text-danger-700 dark:text-danger-300 flex items-start gap-3"
+            role="alert"
+          >
+            <svg className="w-5 h-5 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+            </svg>
+            <div className="flex-1">
+              <p className="font-medium">{t.submitFailed}</p>
+              <Button variant="ghost" size="sm" onClick={() => setSubmitError(null)} className="mt-2">
+                {t.tryAgain}
+              </Button>
+            </div>
+          </div>
+        )}
+
+        {/* AI Loading Indicator */}
+        {aiLoading && !submitSuccess && (
+          <div className="mb-6 p-4 bg-primary-50 dark:bg-primary-900/20 border border-primary-200 dark:border-primary-800 rounded-lg flex items-center gap-3 text-primary-700 dark:text-primary-300" role="status" aria-live="polite">
+            <svg className="animate-spin w-5 h-5" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+            </svg>
+            <p className="font-medium">{t.analyzing}</p>
+          </div>
+        )}
+
         <IncidentForm
           onSubmit={handleSubmit}
           language={language}

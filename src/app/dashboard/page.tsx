@@ -42,32 +42,107 @@ export default function DashboardPage() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [language, setLanguage] = useState<Language>('en');
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
   const [selectedIncident, setSelectedIncident] = useState<Incident | null>(null);
   const [viewMode, setViewMode] = useState<'map' | 'list'>('map');
   const [filterUrgency, setFilterUrgency] = useState<UrgencyLevel | 'all'>('all');
   const [filterStatus, setFilterStatus] = useState<string>('all');
 
-  const fetchData = async () => {
+  const fetchData = async (signal: AbortSignal) => {
     try {
       const [statsRes, incidentsRes] = await Promise.all([
-        fetch('/api/incidents?stats=true'),
-        fetch('/api/incidents'),
+        fetch('/api/incidents?stats=true', { signal }),
+        fetch('/api/incidents', { signal }),
       ]);
-      const statsData = await statsRes.json();
-      const incidentsData = await incidentsRes.json();
-      Promise.resolve().then(() => setStats(statsData));
-      Promise.resolve().then(() => setIncidents(incidentsData.incidents || incidentsData));
-    } catch (error) {
-      console.error('Failed to fetch data:', error);
+
+      // Parse each response exactly once
+      const statsText = await statsRes.text();
+      const incidentsText = await incidentsRes.text();
+
+      let statsData: unknown = null;
+      let incidentsData: unknown = null;
+
+      if (statsRes.ok && statsText) {
+        try {
+          statsData = JSON.parse(statsText);
+        } catch {
+          console.warn('Stats API returned invalid JSON');
+        }
+      }
+
+      if (incidentsRes.ok && incidentsText) {
+        try {
+          incidentsData = JSON.parse(incidentsText);
+        } catch {
+          console.warn('Incidents API returned invalid JSON');
+        }
+      }
+
+      // Check for abort before any state updates
+      if (signal.aborted) return;
+
+      // Handle stats response
+      if (!statsRes.ok) {
+        console.warn('Stats API returned error:', statsRes.status);
+        setStats(null);
+      } else if (statsData && typeof statsData === 'object' && !Array.isArray(statsData)) {
+        setStats(statsData as DashboardStats);
+      } else {
+        setStats(null);
+      }
+
+      if (signal.aborted) return;
+
+      // Handle incidents response
+      if (!incidentsRes.ok) {
+        console.warn('Incidents API returned error:', incidentsRes.status);
+        setIncidents([]);
+      } else if (Array.isArray(incidentsData)) {
+        setIncidents(incidentsData);
+      } else if (incidentsData && typeof incidentsData === 'object' && Array.isArray((incidentsData as Record<string, unknown>).incidents)) {
+        setIncidents((incidentsData as { incidents: Incident[] }).incidents);
+      } else {
+        console.warn('Incidents API returned unexpected structure:', incidentsData);
+        setIncidents([]);
+      }
+
+      if (signal.aborted) return;
+
+      // Set visible error if either request failed
+      if (!statsRes.ok || !incidentsRes.ok) {
+        setError(
+          `Failed to load dashboard data: Stats ${statsRes.ok ? 'OK' : `HTTP ${statsRes.status}`}, Incidents ${incidentsRes.ok ? 'OK' : `HTTP ${incidentsRes.status}`}`
+        );
+      } else {
+        setError(null);
+      }
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') {
+        return; // Ignore abort errors
+      }
+      if (signal.aborted) return;
+      console.error('Failed to fetch data:', err);
+      setIncidents([]);
+      setStats(null);
+      setError('Failed to load dashboard data. Please try again.');
     } finally {
-      Promise.resolve().then(() => setLoading(false));
+      if (!signal.aborted) {
+        setLoading(false);
+      }
     }
   };
 
   useEffect(() => {
-    Promise.resolve().then(() => {
-      fetchData();
-    });
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    const loadData = async () => {
+      await fetchData(signal);
+    };
+
+    loadData();
+
+    return () => controller.abort();
   }, []);
 
   const filteredIncidents = incidents.filter(incident => {
@@ -195,6 +270,20 @@ export default function DashboardPage() {
           {t.demoNotice}
         </div>
       </div>
+
+      {/* Dashboard Error Message */}
+      {error && (
+        <div className="bg-danger-50 dark:bg-danger-900/20 border-b border-danger-200 dark:border-danger-800">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+            <div className="flex items-center gap-3 text-danger-800 dark:text-danger-200">
+              <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+              </svg>
+              <span className="text-sm">{error}</span>
+            </div>
+          </div>
+        </div>
+      )}
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Grid */}

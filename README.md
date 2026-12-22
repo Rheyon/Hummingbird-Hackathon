@@ -50,38 +50,72 @@ Open http://localhost:3000 - redirects to /dashboard
 ## Project Structure
 
 ```
-src/
-├── app/
-│   ├── api/
-│   │   ├── incidents/
-│   │   │   ├── route.ts              # GET (list/filter/stats), POST (create)
-│   │   │   └── [id]/verify/route.ts  # POST (verify/reject)
-│   │   └── ai/
-│   │       ├── classify/route.ts     # AI hazard classification
-│   │       ├── extract/route.ts      # AI entity extraction
-│   │       ├── triage/route.ts       # AI triage/priority
-│   │       └── summarize/route.ts    # AI bilingual summarization
-│   ├── dashboard/page.tsx            # Main dashboard
-│   ├── report/page.tsx               # Incident reporting form
-│   ├── incidents/page.tsx            # Incident list with filters
-│   ├── verification/page.tsx         # Verification workflow
-│   └── page.tsx                      # Redirect to /dashboard
-├── components/
-│   ├── ui/                           # Reusable UI components
-│   │   ├── Button.tsx
-│   │   ├── Card.tsx
-│   │   ├── Input.tsx
-│   │   ├── Select.tsx
-│   │   ├── Badge.tsx
-│   │   └── Textarea.tsx
-│   ├── map/
-│   │   └── NepalMap.tsx              # MapLibre GL map with clustering
-│   └── incidents/
-│       └── IncidentCard.tsx          # Incident display card
-├── lib/
-│   └── data.ts                       # Data layer with demo incidents
-└── types/
-    └── index.ts                      # Type definitions (Incident, AIAnalysis, etc.)
+├── src/                              # Application source code
+│   ├── app/                          # Next.js App Router pages & API routes
+│   │   ├── api/
+│   │   │   ├── ai/                   # AI endpoints (classify, extract, summarize, triage)
+│   │   │   └── incidents/            # Incident CRUD & verification endpoints
+│   │   ├── dashboard/                # Main dashboard page
+│   │   ├── report/                   # Incident reporting form
+│   │   ├── incidents/                # Incident list with filters
+│   │   ├── verification/             # Verification workflow
+│   │   ├── layout.tsx                # Root layout
+│   │   ├── page.tsx                  # Redirect to /dashboard
+│   │   └── globals.css               # Global styles
+│   ├── components/
+│   │   ├── ui/                       # Reusable UI components (Button, Card, Input, etc.)
+│   │   ├── map/
+│   │   │   └── NepalMap.tsx          # MapLibre GL map with clustering
+│   │   └── incidents/
+│   │       ├── IncidentCard.tsx      # Incident display card
+│   │       └── IncidentForm.tsx      # Incident reporting form
+│   ├── lib/
+│   │   ├── supabase/                 # Supabase data access layer
+│   │   │   ├── data-access.ts        # Database queries (public & admin)
+│   │   │   ├── server.ts             # Supabase client initialization
+│   │   │   └── index.ts              # Library exports
+│   │   ├── admin-auth.ts             # Admin authentication utilities
+│   │   ├── ai-config.ts              # AI/LLM configuration
+│   │   ├── data.ts                   # Legacy file-based data layer
+│   │   └── openclaw.ts               # Discord/OpenClaw notification integration
+│   └── types/
+│       └── index.ts                  # Type definitions (Incident, AIAnalysis, etc.)
+├── public/                           # Static assets served directly
+│   └── data/
+│       ├── districts-api.json        # Nepal district boundaries (GeoJSON)
+│       └── provinces-api.json        # Nepal province boundaries (GeoJSON)
+├── data/                             # Demo data & datasets
+│   └── incidents.json                # 44 pre-loaded incidents with AI analysis
+├── database/                         # Database schema & migrations
+│   └── schema.sql                    # PostgreSQL schema for Supabase
+├── scripts/                          # Utility & migration scripts
+│   └── migrate.ts                    # JSON → Supabase migration script
+├── docs/                             # Documentation
+│   ├── architecture/                 # Architecture diagrams & design docs
+│   ├── deployment/                   # Deployment guides & checklists
+│   │   ├── DEPLOYMENT_CHECKLIST.md
+│   │   ├── MIGRATION_INSTRUCTIONS.md
+│   │   ├── VERCEL_DEPLOYMENT_AUDIT.md
+│   │   └── VERCEL_DEPLOYMENT_CHECKLIST.md
+│   ├── reports/                      # Audit & analysis reports
+│   │   ├── FINAL_REPORT.md
+│   │   ├── FOCUSED_SECURITY_AUDIT_REPORT.md
+│   │   ├── JEEVAN-AUDIT-REPORT.md
+│   │   └── UI_AUDIT.md
+│   └── demo/                         # Demo documentation & screenshots
+├── tests/                            # Test files
+│   ├── api.test.ts                   # API route tests
+│   ├── data.test.ts                  # Data layer tests
+│   └── setup.ts                      # Test configuration & mocks
+└── Configuration files (root):
+    ├── vercel.ts                     # Vercel project configuration
+    ├── next.config.js                # Next.js configuration
+    ├── tsconfig.json                 # TypeScript configuration
+    ├── tailwind.config.ts            # Tailwind CSS configuration
+    ├── vitest.config.ts              # Vitest configuration
+    ├── package.json                  # Dependencies & scripts
+    ├── .env.example                  # Environment variable template
+    └── .mcp.json                     # MCP server configuration
 ```
 
 ## API Endpoints
@@ -154,7 +188,80 @@ JEEVAN Backend → Verification Engine → Alert Queue → OpenClaw → SMS Prov
 
 This is an architecture/documentation addition only. SMS sending is not implemented, no provider is connected, existing notification functionality is not modified, and no credentials are exposed.
 
-## Deployment
+## Vercel Deployment (Production Ready)
+
+JEEVAN is configured for Vercel deployment with Supabase PostgreSQL for persistent data storage.
+
+### Quick Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Rheyon/Hummingbird-Hackathon&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY&envDescription=Required%20Supabase%20credentials%20for%20data%20persistence&envLink=https://supabase.com/dashboard)
+
+### Prerequisites
+
+1. **Supabase Project** - Create at https://supabase.com/dashboard
+   - Run `src/lib/supabase/schema.sql` in Supabase SQL Editor
+   - Get credentials from Settings → API
+
+2. **Vercel Account** - https://vercel.com
+
+3. **GitHub Repository** - Already linked: Rheyon/Hummingbird-Hackathon
+
+### Environment Variables (Vercel Project Settings)
+
+| Variable | Required | Description |
+|----------|----------|-------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | ✅ | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ✅ | Supabase anon public key |
+| `SUPABASE_SERVICE_ROLE_KEY` | ✅ | Supabase service role key (mark as Secret) |
+| `FREE_LLM_API_URL` | ❌ | Cloud LLM endpoint for AI features |
+| `FREE_LLM_API_KEY` | ❌ | Bearer token for LLM API |
+| `FREE_LLM_API_MODEL` | ❌ | Model name (default: `auto`) |
+| `FREE_LLM_API_ENABLED` | ❌ | Set `true` to enable cloud LLM in production |
+| `OPENCLAW_WEBHOOK_URL` | ❌ | Discord webhook for notifications |
+| `OPENCLAW_TEST_MODE` | ❌ | Set `true` to prevent real alerts |
+
+### Deployment Steps
+
+1. **Push to GitHub** (if not already):
+   ```bash
+   git add .
+   git commit -m "feat: Vercel deployment with Supabase"
+   git push origin main
+   ```
+
+2. **Import in Vercel Dashboard**:
+   - Add New Project → Import from GitHub
+   - Select `Rheyon/Hummingbird-Hackathon`
+   - Framework: Next.js (auto-detected)
+   - Add Environment Variables from table above
+
+3. **Deploy**:
+   - Click Deploy
+   - Wait for build to complete
+   - Visit your `*.vercel.app` URL
+
+4. **Migrate Data** (one-time):
+   - Follow `docs/deployment/MIGRATION_INSTRUCTIONS.md` to migrate 44 demo incidents
+   - Or run locally: `npx tsx scripts/migrate.ts` with `.env.local` configured
+
+### Configuration Files
+
+- `vercel.ts` - Vercel project configuration (regions, function duration, headers)
+- `.env.example` - Environment variable template
+- `docs/deployment/MIGRATION_INSTRUCTIONS.md` - Detailed migration guide
+- `docs/deployment/DEPLOYMENT_CHECKLIST.md` - Pre-deployment verification checklist
+
+### Architecture Notes
+
+- **Data**: Supabase PostgreSQL (persistent, replaces JSON file)
+- **AI**: FreeLLMAPI (local dev) → Cloud LLM or template fallbacks (production)
+- **Region**: Singapore (`sin1`) - closest to Nepal
+- **Functions**: 30s max duration for AI calls
+- **CORS**: Enabled for all API routes
+
+---
+
+## Local Deployment (Traditional)
 
 ### Requirements
 

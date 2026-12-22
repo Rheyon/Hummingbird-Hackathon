@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AIExtractionInput, AIExtractionOutput, HazardCategory, Language } from '@/lib/data';
+import { getFreeLLMConfig } from '@/lib/ai-config';
 
 // FreeLLMAPI configuration - uses OpenAI-compatible chat completions endpoint
-const FREE_LLM_API_URL = process.env.FREE_LLM_API_URL || 'http://127.0.0.1:31415/v1/chat/completions';
-const FREE_LLM_API_KEY = process.env.FREE_LLM_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN;
-// Use 'auto' for automatic model routing
-const MODEL = 'auto';
+// Only used in local development; falls back to keyword-based extraction in production
+function getLLMConfig() {
+  return getFreeLLMConfig();
+}
 
 function buildExtractionPrompt(input: AIExtractionInput): string {
   const language = input.language === 'ne' ? 'Nepali' : 'English';
@@ -123,14 +124,20 @@ function keywordBasedExtraction(text: string, hazardCategory: HazardCategory, la
 }
 
 async function callFreeLLM(prompt: string): Promise<string> {
-  const response = await fetch(FREE_LLM_API_URL, {
+  const config = getLLMConfig();
+
+  if (!config) {
+    throw new Error('FreeLLMAPI not available in this environment');
+  }
+
+  const response = await fetch(config.url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${FREE_LLM_API_KEY}`
+      'Authorization': `Bearer ${config.key}`
     },
     body: JSON.stringify({
-      model: MODEL,
+      model: config.model,
       messages: [
         { role: 'system', content: 'You are a disaster information extraction expert for Nepal. Return only valid JSON.' },
         { role: 'user', content: prompt }
@@ -243,7 +250,8 @@ export async function POST(request: NextRequest) {
     result.needs = result.needs ?? ['Needs assessment required'];
     result.language = language;
 
-    return NextResponse.json({ ...result, modelUsed: MODEL });
+    const config = getLLMConfig();
+    return NextResponse.json({ ...result, modelUsed: config?.model || 'keyword-fallback' });
   } catch (error) {
     console.error('Extraction error:', error);
     return NextResponse.json({ error: 'Extraction failed' }, { status: 500 });

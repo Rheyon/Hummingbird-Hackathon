@@ -9,14 +9,6 @@ const nextConfig = {
       },
     ],
   },
-  async rewrites() {
-    return [
-      {
-        source: '/api/ai/:path*',
-        destination: '/api/ai/:path*',
-      },
-    ];
-  },
 };
 
 module.exports = nextConfig;

@@ -1,11 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { AIClassificationInput, AIClassificationOutput, HazardCategory } from '@/lib/data';
+import { getFreeLLMConfig } from '@/lib/ai-config';
 
 // FreeLLMAPI configuration - uses OpenAI-compatible chat completions endpoint
-const FREE_LLM_API_URL = process.env.FREE_LLM_API_URL || 'http://127.0.0.1:31415/v1/chat/completions';
-const FREE_LLM_API_KEY = process.env.FREE_LLM_API_KEY || process.env.ANTHROPIC_AUTH_TOKEN;
-// Use 'auto' for automatic model routing
-const MODEL = 'auto';
+// Only used in local development; falls back to keyword-based classification in production
+function getLLMConfig() {
+  return getFreeLLMConfig();
+}
 
 const HAZARD_CATEGORIES: HazardCategory[] = [
   'EARTHQUAKE', 'FLOOD', 'LANDSLIDE', 'FIRE', 'STORM', 'LIGHTNING', 'THUNDERBOLT',
@@ -104,14 +105,20 @@ function keywordBasedClassification(text: string): Partial<AIClassificationOutpu
 }
 
 async function callFreeLLM(prompt: string): Promise<string> {
-  const response = await fetch(FREE_LLM_API_URL, {
+  const config = getLLMConfig();
+
+  if (!config) {
+    throw new Error('FreeLLMAPI not available in this environment');
+  }
+
+  const response = await fetch(config.url, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'Authorization': `Bearer ${FREE_LLM_API_KEY}`
+      'Authorization': `Bearer ${config.key}`
     },
     body: JSON.stringify({
-      model: MODEL,
+      model: config.model,
       messages: [
         { role: 'system', content: 'You are a disaster classification expert for Nepal. Return only valid JSON.' },
         { role: 'user', content: prompt }
@@ -216,9 +223,10 @@ export async function POST(request: NextRequest) {
       (alt) => HAZARD_CATEGORIES.includes(alt.category)
     ).slice(0, 3) || [{ category: 'OTHER', confidence: 0.1 }];
 
+    const config = getLLMConfig();
     return NextResponse.json({
       ...result,
-      modelUsed: MODEL,
+      modelUsed: config?.model || 'keyword-fallback',
     });
   } catch (error) {
     console.error('Classification error:', error);

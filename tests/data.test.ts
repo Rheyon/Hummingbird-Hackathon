@@ -28,9 +28,8 @@ vi.mock('path', () => ({
 }));
 
 import fs from 'fs';
-import { mockFs } from './mock-fs'; // This won't work - we need a different approach
 
-// Actually, let's just use vi.mocked to get typed mocks
+// Use vi.mocked to get typed mocks
 const mockFsModule = vi.mocked(fs);
 
 describe('Data Layer - Incident Persistence', () => {
@@ -237,11 +236,15 @@ describe('Data Layer - Incident Persistence', () => {
         description: 'New description',
         hazardCategory: 'EARTHQUAKE',
         severity: 3,
+        urgency: 'MODERATE',
         latitude: 28.0,
         longitude: 83.0,
         locationName: 'New Location',
         province: 'Karnali',
         district: 'Surkhet',
+        localLevel: 'Test Local',
+        reporterName: 'Test Reporter',
+        occurredAt: new Date().toISOString(),
       });
 
       expect(newIncident).toBeDefined();
@@ -262,15 +265,19 @@ describe('Data Layer - Incident Persistence', () => {
         description: 'New description',
         hazardCategory: 'EARTHQUAKE',
         severity: 3,
+        urgency: 'MODERATE',
         latitude: 28.0,
         longitude: 83.0,
         locationName: 'New Location',
         province: 'Karnali',
         district: 'Surkhet',
+        localLevel: 'Test Local',
+        reporterName: 'Test Reporter',
+        occurredAt: new Date().toISOString(),
       });
 
       expect(mockFsModule.writeFileSync).toHaveBeenCalled();
-      const writtenData = mockFsModule.writeFileSync.mock.calls[0][1];
+      const writtenData = mockFsModule.writeFileSync.mock.calls[0][1] as string;
       const incidents = JSON.parse(writtenData);
       expect(incidents.length).toBe(3);
     });
@@ -308,7 +315,7 @@ describe('Data Layer - Incident Persistence', () => {
       updateIncident('test-1', { status: 'VERIFIED' });
 
       expect(mockFsModule.writeFileSync).toHaveBeenCalled();
-      const writtenData = mockFsModule.writeFileSync.mock.calls[0][1];
+      const writtenData = mockFsModule.writeFileSync.mock.calls[0][1] as string;
       const incidents = JSON.parse(writtenData);
       expect(incidents[0].status).toBe('VERIFIED');
     });
@@ -343,7 +350,7 @@ describe('Data Layer - Incident Persistence', () => {
       deleteIncident('test-1');
 
       expect(mockFsModule.writeFileSync).toHaveBeenCalled();
-      const writtenData = mockFsModule.writeFileSync.mock.calls[0][1];
+      const writtenData = mockFsModule.writeFileSync.mock.calls[0][1] as string;
       const incidents = JSON.parse(writtenData);
       expect(incidents.length).toBe(1);
       expect(incidents[0].id).toBe('test-2');
