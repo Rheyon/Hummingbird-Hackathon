@@ -108,8 +108,8 @@ export function NepalMap({
 
   // Add incident markers to map - defined before useEffects to avoid hoisting issues
   const addIncidentMarkers = useCallback((mapInstance: maplibregl.Map) => {
-    // Remove existing layers and sources
-    ['incidents-layer', 'incidents-label'].forEach(layerId => {
+    // Remove ALL existing incident-related layers and sources (including clusters)
+    ['incidents-layer', 'incidents-label', 'clusters', 'cluster-count'].forEach(layerId => {
       if (mapInstance.getLayer(layerId)) mapInstance.removeLayer(layerId);
     });
     if (mapInstance.getSource('incidents')) mapInstance.removeSource('incidents');

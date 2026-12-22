@@ -69,6 +69,7 @@ export interface Incident {
   verificationNotes?: string;
   aiAnalysis?: AIAnalysis;
   aiProcessedAt?: string;
+  advice?: string;
 }
 
 export interface AIAnalysis {
