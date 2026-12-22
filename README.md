@@ -153,6 +153,3 @@ CRITICAL, HIGH, MODERATE, LOW
   OPENCLAW_TEST_MODE=true
   ```
 
-## License
-
-MIT
