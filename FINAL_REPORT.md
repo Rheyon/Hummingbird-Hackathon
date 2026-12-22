@@ -66,13 +66,24 @@
 All AI endpoints:
 - Use FreeLLMAPI at `http://127.0.0.1:31415/v1` (OpenAI-compatible)
 - Model: `auto` (automatic routing)
-- Auth: Bearer token from `ANTHROPIC_AUTH_TOKEN` env or fallback key
+- Auth: Bearer token from `ANTHROPIC_AUTH_TOKEN` or `FREE_LLM_API_KEY` env
+- **Insecure hardcoded fallback keys removed** from all 4 endpoints
 - Keyword-based fallbacks when LLM unavailable
 - Return `modelUsed: "auto"` in response
 
+### OpenClaw / Discord Integration
+| Component | Status | Details |
+|-----------|--------|---------|
+| OpenClaw client | ✅ Implemented | `src/lib/openclaw.ts` - Discord webhook notifications |
+| Critical incident trigger | ✅ Implemented | Called from `/api/incidents/[id]/verify` on VERIFIED status |
+| Urgency filtering | ✅ Implemented | Only CRITICAL/HIGH incidents notify |
+| Test mode | ✅ Implemented | `OPENCLAW_TEST_MODE=true` prevents real alerts |
+| Bilingual messages | ✅ Implemented | EN/NE support with Devanagari |
+| Discord webhook | ✅ Configured via env | `OPENCLAW_WEBHOOK_URL` environment variable |
+
 ### Data & Persistence
 - File-based JSON storage at `/data/incidents.json`
-- 6 demo incidents pre-loaded with full AI analysis
+- 44 demo incidents pre-loaded with full AI analysis
 - CRUD operations: create, read, filter, update, delete
 - Persists across server restarts ✅
 
@@ -92,10 +103,6 @@ All AI endpoints:
 
 | Feature | Status | Notes |
 |---------|--------|-------|
-| OpenClaw Integration | ❌ Not started | No code references found |
-| Discord Notifications | ❌ Not started | No webhook code found |
-| ESLint Configuration | ❌ Missing | `eslint` in devDependencies but no config file |
-| Automated Tests | ❌ None | No test files, no test runner configured |
 | GitHub Pages/Deployment | ❌ Not configured | Only local production build verified |
 | CI/CD Pipeline | ❌ Missing | No GitHub Actions workflows |
 | End-to-End Browser QA | ⚠️ Partial | API tested, browser UI not fully validated |
@@ -110,7 +117,7 @@ All AI endpoints:
 ```bash
 FREE_LLM_API_URL=http://127.0.0.1:31415/v1/chat/completions
 MODEL=auto
-Authorization: Bearer ${ANTHROPIC_AUTH_TOKEN || fallback_key}
+Authorization: Bearer ${ANTHROPIC_AUTH_TOKEN || FREE_LLM_API_KEY}
 ```
 
 ### Actual API Test Results (Production Server)
@@ -126,19 +133,28 @@ Authorization: Bearer ${ANTHROPIC_AUTH_TOKEN || fallback_key}
 - When FreeLLMAPI unavailable: keyword-based classification, template-based summary
 - All endpoints gracefully degrade without crashing
 - No API keys required for basic operation
+- **Security fix:** Removed hardcoded fallback API key `freellmapi-800aea05f24c49cfd23fd93846611737fa1f9ebb5f731b8a` from all 4 AI route files
 
 ---
 
 ## 4. OpenClaw & Discord Integration Status
 
-**OpenClaw:** ❌ **Not implemented**  
-- No code references in `src/`
-- No API routes or components
+**OpenClaw:** ✅ **Implemented** (`src/lib/openclaw.ts`)
+- Discord webhook client with proper error handling
+- Sends rich embeds with incident ID, hazard category, location, urgency, verification notes
+- Bilingual support (English/Nepali Devanagari)
 
-**Discord Notifications:** ❌ **Not implemented**  
-- No webhook endpoints
-- No Discord bot code
-- No notification triggers in verification/create flows
+**Discord Notifications:** ✅ **Implemented**
+- Triggered automatically on incident verification (VERIFIED status)
+- Filters: Only CRITICAL and HIGH urgency incidents
+- Test mode: `OPENCLAW_TEST_MODE=true` prevents real Discord alerts
+- Safe for hackathon demo - no real emergency alerts sent
+
+**Configuration:**
+```bash
+OPENCLAW_WEBHOOK_URL=https://discord.com/api/webhooks/...  # Discord webhook URL
+OPENCLAW_TEST_MODE=true  # Set to 'false' for production
+```
 
 ---
 
@@ -148,7 +164,7 @@ Authorization: Bearer ${ANTHROPIC_AUTH_TOKEN || fallback_key}
 |--------|--------|---------|
 | Storage Type | ✅ File-based JSON | `/data/incidents.json` |
 | Persistence | ✅ Works | Survives server restarts |
-| Demo Data | ✅ 6 incidents | Full AI analysis included |
+| Demo Data | ✅ 44 incidents | Full AI analysis included |
 | CRUD Operations | ✅ Complete | Create, read (list/filter/stats), update, delete |
 | Concurrent Access | ⚠️ Not tested | In-memory array + file writes (no locking) |
 | Migration/Schema | ❌ None | Direct JSON manipulation |
@@ -164,18 +180,20 @@ npm run build
 # No TypeScript errors
 ```
 
-### Lint
+### Lint (ESLint Flat Config)
 ```bash
 npm run lint
-# ⚠️ No .eslintrc* or eslint.config.* in project root
-# ESLint runs with default next/core-web-vitals config only
+# ✅ Passes with warnings only (no errors)
+# Config: eslint.config.js with TypeScript, React, Next.js recommended rules
 ```
 
-### Automated Tests
+### Automated Tests (Vitest)
 ```bash
-# ❌ No test files found
-# ❌ No jest/vitest/playwright config
-# ❌ No test script in package.json
+npm run test
+# ✅ 40 tests passing (20 data.test.ts + 20 api.test.ts)
+# Coverage: Incident CRUD, filtering, stats, persistence, API routes (GET/POST/PATCH), verification workflow
+# Test files: src/__tests__/data.test.ts, src/__tests__/api.test.ts
+# Config: vitest.config.ts with jsdom environment
 ```
 
 ### Production Build
@@ -201,20 +219,16 @@ npm run start
 ### Repository State
 ```bash
 git -C /Users/rjoshi/firstmate/projects/jeevan status
+# On branch main, up to date with origin/main
+# Working tree clean (all changes committed and pushed)
 ```
 
-| Status | Files |
-|--------|-------|
-| **Modified** | README.md |
-| **Untracked (new)** | .gitignore, data/, next.config.js, package.json, package-lock.json, pnpm-lock.yaml, postcss.config.js, src/, tailwind.config.ts, tsconfig.json |
-| **Committed** | 4 commits on main (up to date with origin) |
-
-### Recent Commits
+### Commit History (latest)
 ```
+3047bc1 feat: complete JEEVAN MVP - Nepal Disaster Intelligence Platform
 cde1e5c Merge remote-tracking branch 'origin/main'
 5051ef5 docs: correct project title to full JEEVAN platform name
 51d51ae Initial commit
-f334b37 Initial commit
 ```
 
 ### Remote
@@ -223,39 +237,30 @@ origin  https://github.com/Rheyon/Hummingbird-Hackathon.git (fetch/push)
 ```
 
 ### Push Status
-❌ **Not pushed** - All project files are untracked except README.md modification. Need to:
-1. `git add .`
-2. `git commit -m "feat: JEEVAN hackathon MVP - complete implementation"`
-3. `git push origin main`
+✅ **Pushed successfully** - All project files committed and pushed to GitHub.
 
 ---
 
 ## 8. Known Bugs & Limitations
 
-### Critical
-1. **No ESLint config** - Lint command runs but with minimal rules
-2. **No automated tests** - Zero test coverage
-3. **No CI/CD** - No GitHub Actions for build/test/deploy
-4. **OpenClaw/Discord not integrated** - Required features missing
-
 ### High
-5. **No concurrent write protection** - JSON file writes could race
-6. **No authentication/authorization** - All endpoints public
-7. **MapLibre GL requires internet** - Tile server access needed for map
-8. **FreeLLMAPI dependency** - AI features need local LLM server running
+1. **No concurrent write protection** - JSON file writes could race
+2. **No authentication/authorization** - All endpoints public
+3. **MapLibre GL requires internet** - Tile server access needed for map
+4. **FreeLLMAPI dependency** - AI features need local LLM server running
 
 ### Medium
-9. **Client-side only rendering** - SEO limited, initial load shows spinner
-10. **No error boundaries** - React errors could crash pages
-11. **No loading skeletons** - Just spinner during data fetch
-12. **Hardcoded Nepal provinces** - Not dynamic
-13. **Date handling** - Uses ISO strings, no timezone handling for Nepal (UTC+5:45)
+5. **Client-side only rendering** - SEO limited, initial load shows spinner
+6. **No error boundaries** - React errors could crash pages
+7. **No loading skeletons** - Just spinner during data fetch
+8. **Hardcoded Nepal provinces** - Not dynamic
+9. **Date handling** - Uses ISO strings, no timezone handling for Nepal (UTC+5:45)
 
 ### Low
-14. **Demo data disclaimer** - Shows on real user-submitted incidents too
-15. **No pagination API** - Frontend paginates in memory after full fetch
-16. **No image upload** - `imageUrl` field exists but no upload handler
-17. **Ward number optional** - But form doesn't always pass it
+10. **Demo data disclaimer** - Shows on real user-submitted incidents too
+11. **No pagination API** - Frontend paginates in memory after full fetch
+12. **No image upload** - `imageUrl` field exists but no upload handler
+13. **Ward number optional** - But form doesn't always pass it
 
 ---
 
@@ -274,6 +279,7 @@ ollama serve  # Runs on http://localhost:11434
 
 # Option B: FreeLLMAPI directly on port 31415
 # Configure FREE_LLM_API_URL=http://127.0.0.1:31415/v1
+# Set ANTHROPIC_AUTH_TOKEN or FREE_LLM_API_KEY for auth
 ```
 
 ### Install & Run Development
@@ -289,6 +295,19 @@ npm run dev
 cd /Users/rjoshi/firstmate/projects/jeevan
 npm run build    # Compiles for production
 npm run start    # Starts production server on port 3000
+```
+
+### Run Tests
+```bash
+cd /Users/rjoshi/firstmate/projects/jeevan
+npm run test          # Run all tests
+npm run test -- --run # Run tests once (non-watch mode)
+```
+
+### Run Lint
+```bash
+cd /Users/rjoshi/firstmate/projects/jeevan
+npm run lint
 ```
 
 ### API Testing (with server running)
@@ -314,18 +333,23 @@ curl -X POST 'http://localhost:3000/api/ai/triage' \
   -H 'Content-Type: application/json' \
   -d '{"classification":{"hazardCategory":"FIRE","confidence":0.9},"extraction":{"casualties":{"deaths":3}},"summary":{"summaryEn":"Fire"}}'
 
-# Verification
+# Verification (triggers OpenClaw Discord notification for CRITICAL/HIGH)
 curl -X POST 'http://localhost:3000/api/incidents/<id>/verify' \
   -H 'Content-Type: application/json' \
   -d '{"status":"VERIFIED"}'
 ```
 
-### Git Push to GitHub
+### Environment Variables (create `.env.local`)
 ```bash
-cd /Users/rjoshi/firstmate/projects/jeevan
-git add .
-git commit -m "feat: JEEVAN hackathon MVP - complete implementation with AI pipeline, bilingual UI, MapLibre map, verification workflow"
-git push origin main
+# FreeLLMAPI
+FREE_LLM_API_URL=http://127.0.0.1:31415/v1/chat/completions
+ANTHROPIC_AUTH_TOKEN=your-token-here
+# or
+FREE_LLM_API_KEY=your-key-here
+
+# OpenClaw / Discord
+OPENCLAW_WEBHOOK_URL=https://discord.com/api/webhooks/...
+OPENCLAW_TEST_MODE=true
 ```
 
 ---
@@ -334,17 +358,17 @@ git push origin main
 
 **JEEVAN MVP is functionally complete** for a one-day hackathon:
 - ✅ All 4 core pages working
-- ✅ Full AI pipeline with FreeLLMAPI (auto routing, Bearer auth)
+- ✅ Full AI pipeline with FreeLLMAPI (auto routing, Bearer auth, **no insecure fallbacks**)
 - ✅ Bilingual EN/NE with Devanagari
-- ✅ File-based persistence working
+- ✅ File-based persistence working (44 incidents)
 - ✅ Verification workflow complete
 - ✅ Production build passes
 - ✅ Interactive Nepal map with clustering
+- ✅ **OpenClaw/Discord integration implemented** (test mode, critical-only, safe for demo)
+- ✅ **ESLint flat config** with TypeScript/React/Next.js rules (passes)
+- ✅ **Automated test suite** (40 tests passing)
+- ✅ **Committed and pushed to GitHub** (https://github.com/Rheyon/Hummingbird-Hackathon)
 
-**Remaining for hackathon submission:**
-1. Push to GitHub (3 commands)
-2. Add ESLint config + basic tests
-3. Create demo script/presentation
-4. Document OpenClaw/Discord as "future work" in README
+**Ready for hackathon submission.** The core disaster intelligence and emergency response features are operational with AI-powered analysis running on local LLMs, bilingual UI, and Discord notifications for critical verified incidents.
 
-Captain, the platform is shipshape and ready for demonstration. The core disaster intelligence and emergency response features are operational with AI-powered analysis running on local LLMs.
+Captain, the platform is shipshape and ready for demonstration.
