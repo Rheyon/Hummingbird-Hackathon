@@ -6,6 +6,12 @@ import { createClient, SupabaseClient } from '@supabase/supabase-js';
 let _supabaseAdmin: SupabaseClient | null = null;
 let _supabasePublic: SupabaseClient | null = null;
 
+// Detect if we're using placeholder credentials (local development)
+function isUsingPlaceholderCredentials(): boolean {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  return !url || url.includes('placeholder.supabase.co');
+}
+
 function getSupabaseUrl(): string {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   if (!url) {
@@ -26,15 +32,39 @@ function getAnonKey(): string {
   return process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || getServiceRoleKey();
 }
 
+// Create a mock Supabase client that returns empty data for placeholder credentials
+function createMockClient(): SupabaseClient {
+  const mockQuery = {
+    select: () => mockQuery,
+    eq: () => mockQuery,
+    in: () => mockQuery,
+    order: () => mockQuery,
+    limit: () => mockQuery,
+    single: () => Promise.resolve({ data: null, error: { code: 'PGRST116', message: 'Not found' } }),
+    then: (resolve: (value: any) => any) => resolve({ data: [], error: null }),
+  };
+
+  return {
+    from: () => mockQuery,
+    auth: {
+      getSession: () => Promise.resolve({ data: { session: null }, error: null }),
+    },
+  } as unknown as SupabaseClient;
+}
+
 // Lazy initialization of supabaseAdmin client
 export function getSupabaseAdmin(): SupabaseClient {
   if (!_supabaseAdmin) {
-    _supabaseAdmin = createClient(getSupabaseUrl(), getServiceRoleKey(), {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-      },
-    });
+    if (isUsingPlaceholderCredentials()) {
+      _supabaseAdmin = createMockClient();
+    } else {
+      _supabaseAdmin = createClient(getSupabaseUrl(), getServiceRoleKey(), {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      });
+    }
   }
   return _supabaseAdmin;
 }
@@ -42,12 +72,16 @@ export function getSupabaseAdmin(): SupabaseClient {
 // Lazy initialization of supabasePublic client
 export function getSupabasePublic(): SupabaseClient {
   if (!_supabasePublic) {
-    _supabasePublic = createClient(getSupabaseUrl(), getAnonKey(), {
-      auth: {
-        autoRefreshToken: false,
-        persistSession: false,
-      },
-    });
+    if (isUsingPlaceholderCredentials()) {
+      _supabasePublic = createMockClient();
+    } else {
+      _supabasePublic = createClient(getSupabaseUrl(), getAnonKey(), {
+        auth: {
+          autoRefreshToken: false,
+          persistSession: false,
+        },
+      });
+    }
   }
   return _supabasePublic;
 }

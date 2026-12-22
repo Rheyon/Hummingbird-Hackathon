@@ -9,6 +9,56 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        jeevan: {
+          navy: {
+            50: '#e8ebf0',
+            100: '#d1d6e0',
+            200: '#a3adc1',
+            300: '#7584a2',
+            400: '#475b83',
+            500: '#1a3a6b',
+            600: '#0f2a54',
+            700: '#071a3a',
+            800: '#041024',
+            900: '#001a45',
+            950: '#000d26',
+          },
+          gold: {
+            50: '#fffdf0',
+            100: '#fff9d0',
+            200: '#fff2a0',
+            300: '#ffe86e',
+            400: '#fbdd3c',
+            500: '#fbd20a',
+            600: '#ca9a08',
+            700: '#997306',
+            800: '#664d04',
+            900: '#332602',
+          },
+          alert: {
+            50: '#fffef5',
+            100: '#fffceb',
+            200: '#fff9d7',
+            300: '#fff4b8',
+            400: '#ffef94',
+            500: '#ffeec2',
+            600: '#e6d6af',
+            700: '#ccbe9c',
+            800: '#b3a689',
+            900: '#998e76',
+          },
+          text: {
+            primary: '#212121',
+            secondary: '#716e6e',
+            muted: '#9ca3af',
+            inverse: '#ffffff',
+          },
+          border: {
+            light: '#e5e7eb',
+            default: '#d1d5db',
+            dark: '#9ca3af',
+          },
+        },
         primary: {
           50: '#f0f9ff',
           100: '#e0f2fe',
@@ -59,8 +109,39 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        nepali: ['Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+        sans: ['JakartaSans', 'PublicSans', 'Inter', 'system-ui', 'sans-serif'],
+        heading: ['Oswald', 'JakartaSans', 'system-ui', 'sans-serif'],
+        nepali: ['Noto Sans Devanagari', 'PublicSans', 'system-ui', 'sans-serif'],
+        display: ['Oswald', 'JakartaSans', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['clamp(48px, 8vw, 80px)', { lineHeight: '1.1', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg': ['clamp(36px, 5.5vw, 64px)', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-md': ['clamp(28px, 4vw, 40px)', { lineHeight: '1.2', fontWeight: '700' }],
+        'display-sm': ['clamp(22px, 3vw, 28px)', { lineHeight: '1.3', fontWeight: '600' }],
+      },
+      spacing: {
+        '18': '4.5rem',
+        '88': '22rem',
+        '128': '32rem',
+      },
+      borderRadius: {
+        '4xl': '2rem',
+        '5xl': '2.5rem',
+      },
+      boxShadow: {
+        'gold': '0 12px 32px rgba(251, 202, 76, 0.4)',
+        'gold-lg': '0 20px 40px rgba(251, 202, 76, 0.3)',
+        'navy': '0 12px 32px rgba(0, 26, 69, 0.3)',
+        'card': '0 4px 16px rgba(0, 26, 69, 0.08)',
+        'card-hover': '0 20px 40px rgba(0, 26, 69, 0.12)',
+      },
+      transitionDuration: {
+        '200': '200ms',
+        '300': '300ms',
+      },
+      transitionTimingFunction: {
+        'spring': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       },
     },
   },
