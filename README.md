@@ -38,12 +38,6 @@ JEEVAN is a Three-DAY hackathon project for Nepal Disaster Intelligence and Emer
 - npm or yarn
 - **Optional**: FreeLLMAPI running locally for AI features (see below)
 
-### Installation
-
-```bash
-cd /Users/rjoshi/firstmate/projects/jeevan
-npm install
-```
 
 ### Development Server
 
