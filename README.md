@@ -47,29 +47,6 @@ npm run dev
 
 Open http://localhost:3000 - redirects to /dashboard
 
-### FreeLLMAPI Setup (Optional - for AI features)
-
-For AI classification, extraction, summarization, and triage to use LLMs instead of keyword-based fallbacks:
-
-1. Install and run FreeLLMAPI on port 31415:
-   ```bash
-   # FreeLLMAPI runs on http://127.0.0.1:31415/v1
-   # Configure your models and authentication, then start the server
-   ```
-
-2. Set environment variables (use either auth method):
-   ```bash
-   export FREE_LLM_API_URL=http://127.0.0.1:31415/v1/chat/completions
-   # Option 1: Anthropic-compatible token
-   export ANTHROPIC_AUTH_TOKEN=your-auth-token-here
-   # Option 2: FreeLLM API key
-   export FREE_LLM_API_KEY=your-api-key-here
-   ```
-
-3. The app uses `model: "auto"` for automatic model routing.
-
-**Without FreeLLMAPI**: AI endpoints work with keyword-based fallbacks (currently active). No API keys required for basic operation.
-
 ## Project Structure
 
 ```
@@ -141,9 +118,80 @@ CRITICAL, HIGH, MODERATE, LOW
 - **Discord Webhook Integration** - Critical and HIGH urgency incidents trigger Discord notifications upon verification (VERIFIED status)
 - **Test Mode** - `OPENCLAW_TEST_MODE=true` prevents real alerts (safe for demo)
 - **Bilingual Messages** - English and Nepali (Devanagari) support
-- Configuration:
-  ```bash
-  OPENCLAW_WEBHOOK_URL=https://discord.com/api/webhooks/...
-  OPENCLAW_TEST_MODE=true
-  ```
 
+## Planned: OpenClaw SMS Notification System
+
+JEEVAN plans to integrate an OpenClaw-powered SMS notification system for emergency alerts to citizens, responders, and authorities in Nepal.
+
+### Architecture
+
+```
+JEEVAN Backend → Verification Engine → Alert Queue → OpenClaw → SMS Provider → Recipients
+```
+
+### Components
+
+- **Incident Trigger:** Only verified and approved CRITICAL incidents can trigger emergency SMS alerts.
+- **Alert Queue:** Stores pending alerts, recipient groups, priority, and delivery status.
+- **OpenClaw Automation:** Handles notification workflows, scheduling, retries, and delivery coordination.
+- **SMS Provider Adapter:** A replaceable integration layer for a Nepal-supported SMS gateway. No provider is selected or assumed at this stage.
+- **Recipient Management:** Supports registered citizens, emergency responders, NGOs, and relevant authorities.
+- **Message Templates:** Nepali and English SMS templates containing hazard type, verified location, urgency, timestamp, and official instructions.
+- **Delivery Tracking:** Records queued, sent, delivered, and failed statuses where the provider supports them.
+- **Audit Logs:** Records who authorized an alert, what was sent, recipients, and delivery results.
+
+### Safety Requirements
+
+- OpenClaw must never independently determine whether a disaster is real.
+- Only the JEEVAN backend's verification workflow can authorize emergency alerts.
+- Human authorization is required before sending real public emergency alerts.
+- Test alerts must never be sent to real recipients.
+- The system includes retry limits, duplicate-alert prevention, and rate limiting.
+- Phone numbers and recipient information are protected.
+- Planned SMS functionality is clearly distinguished from the implemented Discord webhook notifications.
+
+### Scope
+
+This is an architecture/documentation addition only. SMS sending is not implemented, no provider is connected, existing notification functionality is not modified, and no credentials are exposed.
+
+## Deployment
+
+### Requirements
+
+- Node.js 18+ (as specified in `package.json` engines or latest LTS)
+- npm or yarn for dependency installation
+- Production build: `npm run build`
+- Production server: `npm start` (Next.js production server)
+
+### Environment Variables (Backend Private Configuration)
+
+Required for Discord notifications:
+- `OPENCLAW_WEBHOOK_URL` - Discord webhook URL
+- `OPENCLAW_TEST_MODE` - Set to `true` to prevent real alerts (default: `true`)
+
+### Persistent Storage
+
+The application uses file-based JSON storage at `/data/incidents.json`. The deployment environment must provide persistent writable storage at this path (or a configured alternative) for incident data to survive restarts.
+
+### External Dependencies
+
+- **Map tiles**: MapLibre GL requires internet access to tile servers (default: OpenStreetMap-based tiles)
+- **LLM API**: AI features require connectivity to the configured LLM API endpoint
+
+### Verification Checklist
+
+- [ ] Node.js 18+ installed
+- [ ] Dependencies installed (`npm install`)
+- [ ] Production build passes (`npm run build`)
+- [ ] Production server starts (`npm start`)
+- [ ] Persistent storage available at `/data/incidents.json`
+- [ ] Network access to map tile servers
+- [ ] Backend LLM API reachable (if AI features needed)
+- [ ] Discord webhook configured (if notifications needed)
+
+## Security and Privacy
+
+- **No frontend secrets**: All LLM API credentials are backend-only. The frontend never receives or exposes API keys.
+- **Environment files excluded**: `.env`, `.env.local`, and `.env*.local` are in `.gitignore`
+- **No personal credentials**: This repository contains no real API keys, authentication tokens, or private gateway details
+- **Test mode default**: Discord notifications default to test mode (`OPENCLAW_TEST_MODE=true`) to prevent accidental real alerts
