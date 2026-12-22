@@ -4,7 +4,7 @@ Official repository: https://github.com/Rheyon/Hummingbird-Hackathon
 
 ## Overview
 
-JEEVAN is a ONE-DAY hackathon MVP for Nepal Disaster Intelligence and Emergency Response Platform. Built with Next.js 14, TypeScript, Tailwind CSS, and MapLibre GL.
+JEEVAN is a Three-DAY hackathon project for Nepal Disaster Intelligence and Emergency Response Platform. Built with Next.js 14, TypeScript, Tailwind CSS, and MapLibre GL.
 
 ### Features Implemented
 
