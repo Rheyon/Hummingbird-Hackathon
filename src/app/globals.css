@@ -1,0 +1,202 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 4%;
+    --foreground: 210 40% 98%;
+    --card: 222 47% 7%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222 47% 7%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 4%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 4%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --warning: 45 93% 58%;
+    --warning-foreground: 222 47% 4%;
+    --success: 142 76% 36%;
+    --success-foreground: 210 40% 98%;
+    --border: 217 33% 20%;
+    --input: 217 33% 20%;
+    --ring: 199 89% 48%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer utilities {
+  .font-sans {
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+  .font-nepali {
+    font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+  }
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* MapLibre styles */
+.maplibregl-map {
+  width: 100%;
+  height: 100%;
+}
+
+.maplibregl-popup-content {
+  padding: 0;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+  background: hsl(var(--card));
+  border: 1px solid hsl(var(--border));
+}
+
+.maplibregl-popup-close-button {
+  font-size: 1.2rem;
+  padding: 4px 8px;
+  color: hsl(var(--muted-foreground));
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.maplibregl-popup-close-button:hover {
+  background-color: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Focus styles */
+*:focus-visible {
+  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s ease-in-out infinite;
+}
+
+/* Hazard category colors */
+.hazard-earthquake { @apply bg-rose-500/20 text-rose-400 border-rose-500/30; }
+.hazard-flood { @apply bg-sky-500/20 text-sky-400 border-sky-500/30; }
+.hazard-landslide { @apply bg-amber-500/20 text-amber-400 border-amber-500/30; }
+.hazard-fire { @apply bg-orange-500/20 text-orange-400 border-orange-500/30; }
+.hazard-storm { @apply bg-indigo-500/20 text-indigo-400 border-indigo-500/30; }
+.hazard-lightning { @apply bg-yellow-500/20 text-yellow-400 border-yellow-500/30; }
+.hazard-hailstorm { @apply bg-violet-500/20 text-violet-400 border-violet-500/30; }
+.hazard-cold_wave { @apply bg-cyan-500/20 text-cyan-400 border-cyan-500/30; }
+.hazard-heat_wave { @apply bg-red-500/20 text-red-400 border-red-500/30; }
+.hazard-drought { @apply bg-stone-500/20 text-stone-400 border-stone-500/30; }
+.hazard-epidemic { @apply bg-pink-500/20 text-pink-400 border-pink-500/30; }
+.hazard-animal_attack { @apply bg-emerald-500/20 text-emerald-400 border-emerald-500/30; }
+.hazard-boat_capsize { @apply bg-teal-500/20 text-teal-400 border-teal-500/30; }
+.hazard-road_accident { @apply bg-gray-500/20 text-gray-400 border-gray-500/30; }
+.hazard-structural_collapse { @apply bg-zinc-500/20 text-zinc-400 border-zinc-500/30; }
+.hazard-chemical_spill { @apply bg-lime-500/20 text-lime-400 border-lime-500/30; }
+.hazard-radiation { @apply bg-fuchsia-500/20 text-fuchsia-400 border-fuchsia-500/30; }
+.hazard-avalanche { @apply bg-slate-500/20 text-slate-400 border-slate-500/30; }
+.hazard-glacial_lake_outburst { @apply bg-blue-500/20 text-blue-400 border-blue-500/30; }
+.hazard-other { @apply bg-neutral-500/20 text-neutral-400 border-neutral-500/30; }
+
+/* Urgency colors */
+.urgency-critical { @apply bg-rose-500/20 text-rose-400 border-rose-500/30; }
+.urgency-high { @apply bg-orange-500/20 text-orange-400 border-orange-500/30; }
+.urgency-moderate { @apply bg-amber-500/20 text-amber-400 border-amber-500/30; }
+.urgency-low { @apply bg-sky-500/20 text-sky-400 border-sky-500/30; }
+
+/* Status colors */
+.status-pending { @apply bg-slate-500/20 text-slate-400 border-slate-500/30; }
+.status-ai_processing { @apply bg-indigo-500/20 text-indigo-400 border-indigo-500/30; }
+.status-ai_complete { @apply bg-violet-500/20 text-violet-400 border-violet-500/30; }
+.status-under_verification { @apply bg-amber-500/20 text-amber-400 border-amber-500/30; }
+.status-verified { @apply bg-emerald-500/20 text-emerald-400 border-emerald-500/30; }
+.status-rejected { @apply bg-rose-500/20 text-rose-400 border-rose-500/30; }
+
+/* Glass morphism */
+.glass {
+  @apply bg-card/80 backdrop-blur-md border border-border/50;
+}
+
+.glass-strong {
+  @apply bg-card/90 backdrop-blur-lg border border-border/60;
+}
+
+/* Grid pattern background */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(hsl(var(--border)) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glow effects */
+.glow-primary {
+  box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 40px hsl(var(--primary) / 0.1);
+}
+
+.glow-critical {
+  box-shadow: 0 0 20px hsl(var(--destructive) / 0.3), 0 0 40px hsl(var(--destructive) / 0.1);
+}
+
+.glow-warning {
+  box-shadow: 0 0 20px hsl(var(--warning) / 0.3), 0 0 40px hsl(var(--warning) / 0.1);
+}

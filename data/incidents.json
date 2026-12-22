@@ -1,0 +1,1717 @@
+[
+  {
+    "title": "AI Pipeline Test - Major Fire",
+    "description": "A major fire broke out in a commercial building in Kathmandu. 3 deaths, 12 injured. 50 families affected. 10 shops destroyed. Fire brigade on scene. Need water supply and medical aid.",
+    "hazardCategory": "FIRE",
+    "severity": 5,
+    "status": "VERIFIED",
+    "urgency": "CRITICAL",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "New Road, Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Fire Witness",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "witness@example.com",
+    "occurredAt": "2026-12-22T12:01:37.982Z",
+    "id": "inc-1797940897982-x8qta2vvo",
+    "reportedAt": "2026-12-22T12:01:37.982Z",
+    "verificationStatus": "APPROVED",
+    "verifiedAt": "2026-12-22T12:07:39.004Z",
+    "updatedAt": "2026-12-22T12:07:39.004Z"
+  },
+  {
+    "title": "New Test Landslide",
+    "description": "Major landslide in Kathmandu affecting several houses",
+    "hazardCategory": "LANDSLIDE",
+    "severity": 4,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test User",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T12:00:51.067Z",
+    "id": "inc-1797940851067-td7lffz75",
+    "reportedAt": "2026-12-22T12:00:51.067Z",
+    "verificationStatus": "REJECTED",
+    "verifiedAt": "2026-12-22T12:13:11.799Z",
+    "updatedAt": "2026-12-22T12:13:11.799Z"
+  },
+  {
+    "title": "पूर्ण परीक्षण बाढ",
+    "description": "काठमाडौं उपत्यकामा भारी वर्षाले बाढ ल्याएको छ।",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "PENDING",
+    "urgency": "CRITICAL",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "काठमाडौं",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "परीक्षक",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T11:51:06.368Z",
+    "id": "inc-1797940266368-72hi3typp",
+    "reportedAt": "2026-12-22T11:51:06.368Z"
+  },
+  {
+    "title": "Test Earthquake for Dashboard",
+    "description": "Magnitude 5.2 earthquake felt in Kathmandu valley. Minor cracks in buildings reported.",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 3,
+    "status": "REJECTED",
+    "urgency": "MODERATE",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test User",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T11:49:10.972Z",
+    "id": "inc-1797940150972-hy4thkd9q",
+    "reportedAt": "2026-12-22T11:49:10.972Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Rejected by test",
+    "verifiedAt": "2026-12-22T11:59:16.017Z",
+    "updatedAt": "2026-12-22T11:59:16.017Z"
+  },
+  {
+    "title": "New Test Flood for Verification Queue",
+    "description": "Flash flood in Kathmandu valley affecting residential areas. Multiple houses submerged. Rescue operations ongoing.",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T11:37:47.739Z",
+    "id": "inc-1797939467739-ppz9v6jfg",
+    "reportedAt": "2026-12-22T11:37:47.739Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T11:48:06.315Z",
+    "updatedAt": "2026-12-22T11:48:06.315Z"
+  },
+  {
+    "title": "Test Flood for Verification",
+    "description": "Heavy rainfall caused flash flooding in Kathmandu valley. Multiple residential areas affected. Emergency response needed.",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T11:36:21.093Z",
+    "id": "inc-1797939381093-bdkfpjg6o",
+    "reportedAt": "2026-12-22T11:36:21.093Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection",
+    "verifiedAt": "2026-12-22T11:48:43.673Z",
+    "updatedAt": "2026-12-22T11:48:43.673Z"
+  },
+  {
+    "title": "New Test Flood for Verification Queue",
+    "description": "Flash flood in Kathmandu valley affecting residential areas. Multiple houses submerged. Rescue operations ongoing.",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T12:00:00.000Z",
+    "id": "inc-1797937382056-4msvznzgb",
+    "reportedAt": "2026-12-22T11:03:02.056Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection from API",
+    "verifiedAt": "2026-12-22T11:28:53.202Z",
+    "updatedAt": "2026-12-22T11:28:53.202Z"
+  },
+  {
+    "title": "Test Landslide in Pokhara",
+    "description": "Heavy rain triggered a landslide blocking the highway near Pokhara. 50 households affected. No casualties reported but 10 homes damaged.",
+    "hazardCategory": "LANDSLIDE",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 28.2096,
+    "longitude": 83.9856,
+    "locationName": "Pokhara",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "localLevel": "Pokhara",
+    "wardNumber": 5,
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T12:00:00.000Z",
+    "id": "inc-1797936537966-ytxnr5xnn",
+    "reportedAt": "2026-12-22T10:48:57.966Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified by district authority",
+    "verifiedAt": "2026-12-22T10:49:34.529Z",
+    "updatedAt": "2026-12-22T10:49:34.529Z"
+  },
+  {
+    "title": "AI Test Earthquake",
+    "description": "Major earthquake in Kathmandu valley causing building collapses",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 5,
+    "status": "VERIFIED",
+    "urgency": "CRITICAL",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "occurredAt": "2026-12-22T10:45:00.000Z",
+    "id": "inc-1797936235830-l9kf29xml",
+    "reportedAt": "2026-12-22T10:43:55.830Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T10:59:47.095Z",
+    "updatedAt": "2026-12-22T10:59:47.095Z"
+  },
+  {
+    "title": "New Test Flood",
+    "description": "Flash flood in Lalitpur district",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 27.6588,
+    "longitude": 85.3248,
+    "locationName": "Lalitpur",
+    "province": "Bagmati",
+    "district": "Lalitpur",
+    "occurredAt": "2026-12-22T10:41:00.000Z",
+    "id": "inc-1797936067715-zmx9pm1kx",
+    "reportedAt": "2026-12-22T10:41:07.715Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection",
+    "verifiedAt": "2026-12-22T11:00:02.787Z",
+    "updatedAt": "2026-12-22T11:00:02.787Z"
+  },
+  {
+    "title": "Test Earthquake",
+    "description": "Strong earthquake in Kathmandu valley",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 5,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "occurredAt": "2026-12-22T10:35:00.000Z",
+    "id": "inc-1797935643642-hoz5zenpk",
+    "reportedAt": "2026-12-22T10:34:03.642Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified through API test",
+    "verifiedAt": "2026-12-22T10:40:33.223Z",
+    "updatedAt": "2026-12-22T10:40:33.223Z"
+  },
+  {
+    "title": "Pokhara Flood",
+    "description": "Flash flood in Pokhara",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "REJECTED",
+    "urgency": "MODERATE",
+    "latitude": 28.2096,
+    "longitude": 83.9856,
+    "locationName": "Lakeside Pokhara",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "occurredAt": "2026-12-22T10:27:25.939Z",
+    "id": "inc-1797935245939-63bjscmkv",
+    "reportedAt": "2026-12-22T10:27:25.939Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Rejected by test",
+    "verifiedAt": "2026-12-22T10:33:47.975Z",
+    "updatedAt": "2026-12-22T10:33:47.975Z"
+  },
+  {
+    "title": "Kathmandu Earthquake",
+    "description": "Major earthquake in Kathmandu valley causing building collapses",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 5,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu Durbar Square",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "occurredAt": "2026-12-22T10:26:16.948Z",
+    "id": "inc-1797935176948-5pr0vrpsq",
+    "reportedAt": "2026-12-22T10:26:16.948Z",
+    "verificationStatus": "APPROVED",
+    "verifiedAt": "2026-12-22T10:27:09.926Z",
+    "updatedAt": "2026-12-22T10:27:09.926Z"
+  },
+  {
+    "title": "New Earthquake for Verification",
+    "description": "Magnitude 6.2 earthquake in Sindhupalchok district. Multiple buildings collapsed. Urgent rescue needed.",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 5,
+    "status": "VERIFIED",
+    "urgency": "CRITICAL",
+    "latitude": 27.9583,
+    "longitude": 85.7297,
+    "locationName": "Sindhupalchok",
+    "province": "Bagmati",
+    "district": "Sindhupalchok",
+    "reporterName": "Test Reporter 2",
+    "reporterPhone": "+977-9876543210",
+    "occurredAt": "2026-12-22T10:15:00Z",
+    "id": "inc-1797934226168-04afv4ucq",
+    "reportedAt": "2026-12-22T10:10:26.168Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T10:18:59.450Z",
+    "updatedAt": "2026-12-22T10:18:59.450Z"
+  },
+  {
+    "title": "Test Earthquake in Pokhara",
+    "description": "Magnitude 5.8 earthquake struck Pokhara region. Multiple buildings damaged. Need immediate rescue operations.",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 5,
+    "status": "VERIFIED",
+    "urgency": "CRITICAL",
+    "latitude": 28.2096,
+    "longitude": 83.9856,
+    "locationName": "Pokhara",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "reporterName": "Emergency Reporter",
+    "reporterPhone": "+977-9812345678",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797933254843-ep0fyj1ll",
+    "reportedAt": "2026-12-22T09:54:14.843Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified by test",
+    "verifiedAt": "2026-12-22T10:10:05.344Z",
+    "updatedAt": "2026-12-22T10:10:05.344Z"
+  },
+  {
+    "title": "New Test Flood for Verification",
+    "description": "Heavy rainfall caused flooding in Kathmandu district. 15 families displaced. Emergency response needed.",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797933061684-7ibztnmch",
+    "reportedAt": "2026-12-22T09:51:01.684Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified by test",
+    "verifiedAt": "2026-12-22T09:53:23.020Z",
+    "updatedAt": "2026-12-22T09:53:23.020Z"
+  },
+  {
+    "title": "Test Landslide for Verification",
+    "description": "Heavy rainfall caused a landslide in Dhading district. 10 families displaced. Emergency response needed.",
+    "hazardCategory": "LANDSLIDE",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 27.878,
+    "longitude": 84.877,
+    "locationName": "Dhading",
+    "province": "Bagmati",
+    "district": "Dhading",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T09:37:40.895Z",
+    "id": "inc-1797932260895-c3ws5klsd",
+    "reportedAt": "2026-12-22T09:37:40.895Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T09:44:40.745Z",
+    "updatedAt": "2026-12-22T09:44:40.745Z"
+  },
+  {
+    "title": "New Test Landslide for Verification",
+    "description": "Heavy rainfall caused a landslide in Dhading district. 10 families displaced. Emergency response needed.",
+    "hazardCategory": "LANDSLIDE",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.878,
+    "longitude": 84.877,
+    "locationName": "Dhading",
+    "province": "Bagmati",
+    "district": "Dhading",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797931765514-iliaqr64s",
+    "reportedAt": "2026-12-22T09:29:25.514Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified via API test",
+    "verifiedAt": "2026-12-22T09:33:33.053Z",
+    "updatedAt": "2026-12-22T09:33:33.053Z"
+  },
+  {
+    "title": "New Test Earthquake for Rejection",
+    "description": "Fake earthquake report in Pokhara region. No actual damage.",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 2,
+    "status": "REJECTED",
+    "urgency": "LOW",
+    "latitude": 28.2096,
+    "longitude": 83.9856,
+    "locationName": "Pokhara",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "reporterName": "Fake Reporter",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797931466266-cb9m7k9rr",
+    "reportedAt": "2026-12-22T09:24:26.267Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Rejected - fake report",
+    "verifiedAt": "2026-12-22T09:34:35.183Z",
+    "updatedAt": "2026-12-22T09:34:35.183Z"
+  },
+  {
+    "title": "New Test Flood for Verification",
+    "description": "Heavy rainfall caused flooding in Kathmandu district. 15 families displaced. Emergency response needed.",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797931399981-zrripd9ql",
+    "reportedAt": "2026-12-22T09:23:19.981Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified from API test",
+    "verifiedAt": "2026-12-22T09:23:46.335Z",
+    "updatedAt": "2026-12-22T09:23:46.335Z"
+  },
+  {
+    "title": "Test Flood for Verification",
+    "description": "Heavy rainfall caused flooding in test district. 20 families displaced. Emergency response needed.",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Test District",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797930148051-h9as7hh4a",
+    "reportedAt": "2026-12-22T09:02:28.051Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T09:15:26.472Z",
+    "updatedAt": "2026-12-22T09:15:26.472Z"
+  },
+  {
+    "title": "New Flood in Chitwan",
+    "description": "Heavy rainfall caused flooding in Chitwan district. 50 families displaced. Emergency response needed.",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 27.5291,
+    "longitude": 84.3542,
+    "locationName": "Bharatpur, Chitwan",
+    "province": "Bagmati",
+    "district": "Chitwan",
+    "reporterName": "Local Ward Chair",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T08:39:06.555Z",
+    "id": "inc-1797928746555-1tpwc0wzg",
+    "reportedAt": "2026-12-22T08:39:06.555Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification from browser",
+    "verifiedAt": "2026-12-22T08:57:29.057Z",
+    "updatedAt": "2026-12-22T08:57:29.057Z"
+  },
+  {
+    "title": "Test Earthquake for AI Pipeline",
+    "description": "A magnitude 6.5 earthquake struck Pokhara region. 10 deaths, 50 injured, 200 families affected. Many houses collapsed.",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 4,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 28.2096,
+    "longitude": 83.9856,
+    "locationName": "Pokhara",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-12-22T08:36:19.773Z",
+    "id": "inc-1797928579773-g9q5ag4vs",
+    "reportedAt": "2026-12-22T08:36:19.773Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "AI Pipeline test verification",
+    "verifiedAt": "2026-12-22T08:36:44.956Z",
+    "updatedAt": "2026-12-22T08:36:44.956Z"
+  },
+  {
+    "title": "Another Test Incident",
+    "description": "Testing the incident creation API again",
+    "hazardCategory": "FIRE",
+    "severity": 2,
+    "status": "REJECTED",
+    "urgency": "MODERATE",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Test Location 2",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "API Test 2",
+    "reporterPhone": "+977-9800000001",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797927226456-xk6n4d17k",
+    "reportedAt": "2026-12-22T08:13:46.456Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection",
+    "verifiedAt": "2026-12-22T08:14:21.890Z",
+    "updatedAt": "2026-12-22T08:14:21.890Z"
+  },
+  {
+    "title": "New Test Incident",
+    "description": "Testing the incident creation API",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Test Location",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "API Test",
+    "reporterPhone": "+977-9800000000",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797927202304-zm6242c7e",
+    "reportedAt": "2026-12-22T08:13:22.304Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T08:13:29.849Z",
+    "updatedAt": "2026-12-22T08:13:29.849Z"
+  },
+  {
+    "title": "Test Earthquake",
+    "description": "Magnitude 6.5 earthquake struck Pokhara region. 10 deaths, 50 injured, 200 families affected. Many houses collapsed.",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 4,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 28.2096,
+    "longitude": 83.9856,
+    "locationName": "Pokhara",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "occurredAt": "2026-12-22T06:03:25.385Z",
+    "id": "inc-1797919405385-c91pehekv",
+    "reportedAt": "2026-12-22T06:03:25.385Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified by test",
+    "verifiedAt": "2026-12-22T07:30:54.541Z",
+    "updatedAt": "2026-12-22T07:30:54.541Z"
+  },
+  {
+    "title": "Test Flood in Kathmandu",
+    "description": "Heavy rainfall caused severe flooding in Kathmandu valley. Multiple houses damaged, roads blocked.",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Kathmandu Valley",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "Test Reporter",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T05:58:35.478Z",
+    "id": "inc-1797919115478-vpxyggvqv",
+    "reportedAt": "2026-12-22T05:58:35.478Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Rejected by test",
+    "verifiedAt": "2026-12-22T07:31:10.822Z",
+    "updatedAt": "2026-12-22T07:31:10.822Z"
+  },
+  {
+    "title": "New Test Incident from API",
+    "description": "Testing the incident creation API",
+    "hazardCategory": "FIRE",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Test Location",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "reporterName": "API Test",
+    "reporterPhone": "+977-9800000000",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797919002176-xtzwgk5s2",
+    "reportedAt": "2026-12-22T05:56:42.176Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified by test",
+    "verifiedAt": "2026-12-22T05:57:00.285Z",
+    "updatedAt": "2026-12-22T05:57:00.285Z"
+  },
+  {
+    "title": "E2E Integration Test Flood",
+    "description": "Testing full integration flow with AI pipeline - heavy flooding in Kathmandu valley, 3 deaths, 20 injured, 50 families displaced, 15 houses destroyed",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7172,
+    "longitude": 85.324,
+    "locationName": "Thamel, Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "localLevel": "Kathmandu Metropolitan City",
+    "wardNumber": 16,
+    "reporterName": "E2E Test User",
+    "reporterPhone": "+977-9800000999",
+    "reporterEmail": "e2e@test.com",
+    "occurredAt": "2026-12-22T06:00:00Z",
+    "id": "inc-1797918732548-cpb93guyt",
+    "reportedAt": "2026-12-22T05:52:12.548Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification from API",
+    "verifiedAt": "2026-12-22T07:37:10.462Z",
+    "updatedAt": "2026-12-22T07:37:10.462Z"
+  },
+  {
+    "title": "Test Persistence Verification",
+    "description": "Testing that incidents persist after server restart",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Kathmandu Test",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "localLevel": "Kathmandu",
+    "wardNumber": 1,
+    "reporterName": "Test User",
+    "reporterPhone": "+977-9800000000",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797918641257-fbx31agzc",
+    "reportedAt": "2026-12-22T05:50:41.257Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test approval from verification page",
+    "verifiedAt": "2026-12-22T07:47:07.112Z",
+    "updatedAt": "2026-12-22T07:47:07.112Z"
+  },
+  {
+    "title": "E2E Test Flood",
+    "description": "Heavy rainfall caused flash flooding in Kathmandu valley. 5 deaths reported, 50 injured, 200 families displaced. 30 houses destroyed.",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Kathmandu Valley",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "localLevel": "Kathmandu Metropolitan City",
+    "wardNumber": 15,
+    "reporterName": "E2E Test",
+    "reporterPhone": "+977-9800000001",
+    "reporterEmail": "e2e@test.com",
+    "occurredAt": "2026-12-22T05:44:01.749Z",
+    "id": "inc-1797918241749-ireedc60g",
+    "reportedAt": "2026-12-22T05:44:01.749Z",
+    "verificationStatus": "APPROVED",
+    "verifiedAt": "2026-12-22T05:44:25.715Z",
+    "updatedAt": "2026-12-22T05:44:25.715Z"
+  },
+  {
+    "title": "End-to-end test flood incident",
+    "description": "Testing full incident reporting flow from API to dashboard display",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 28.2,
+    "longitude": 84,
+    "locationName": "Test Location, Chitwan",
+    "province": "Bagmati",
+    "district": "Chitwan",
+    "localLevel": "Bharatpur",
+    "wardNumber": 10,
+    "reporterName": "E2E Test",
+    "reporterPhone": "+977-9800000000",
+    "reporterEmail": "e2e@test.com",
+    "occurredAt": "2026-12-22T05:40:38.577Z",
+    "id": "inc-1797918038577-5m45v5jf3",
+    "reportedAt": "2026-12-22T05:40:38.577Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection from verification page",
+    "verifiedAt": "2026-12-22T07:47:20.448Z",
+    "updatedAt": "2026-12-22T07:47:20.448Z"
+  },
+  {
+    "title": "Test Landslide in Nuwakot",
+    "description": "A major landslide blocked the highway near Nuwakot district after heavy rainfall. Several vehicles trapped.",
+    "hazardCategory": "LANDSLIDE",
+    "severity": 4,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.8,
+    "longitude": 85.1,
+    "locationName": "Nuwakot Highway",
+    "province": "Bagmati",
+    "district": "Nuwakot",
+    "localLevel": "Nuwakot Municipality",
+    "wardNumber": 5,
+    "reporterName": "Test Reporter",
+    "reporterPhone": "+977-9812345678",
+    "reporterEmail": "test@example.com",
+    "occurredAt": "2026-12-22T05:35:43.996Z",
+    "id": "inc-1797917743996-camkjwqjx",
+    "reportedAt": "2026-12-22T05:35:43.996Z",
+    "verificationStatus": "APPROVED",
+    "updatedAt": "2026-12-22T08:04:14.712Z",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T08:04:14.712Z"
+  },
+  {
+    "title": "Test flood incident",
+    "description": "Heavy flooding in Pokhara valley after continuous rainfall. Several homes inundated.",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 28.2096,
+    "longitude": 83.9856,
+    "locationName": "Pokhara",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "occurredAt": "2026-12-22T10:00:00",
+    "id": "inc-1797917571954-4n071jab0",
+    "reportedAt": "2026-12-22T05:32:51.954Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection",
+    "verifiedAt": "2026-12-22T08:04:41.838Z",
+    "updatedAt": "2026-12-22T08:04:41.838Z"
+  },
+  {
+    "title": "Test form submission",
+    "description": "Testing the report form submission flow",
+    "hazardCategory": "FIRE",
+    "severity": 2,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "localLevel": "Kathmandu",
+    "wardNumber": 1,
+    "reporterName": "Form Test",
+    "reporterPhone": "+977-9800000003",
+    "occurredAt": "2026-12-22T05:29:11.977Z",
+    "id": "inc-1797917351977-asv7qv57c",
+    "reportedAt": "2026-12-22T05:29:11.977Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T08:16:33.236Z",
+    "updatedAt": "2026-12-22T08:16:33.236Z"
+  },
+  {
+    "title": "End-to-end test incident",
+    "description": "Testing full incident reporting flow from API to persistence",
+    "hazardCategory": "FLOOD",
+    "severity": 3,
+    "status": "REJECTED",
+    "urgency": "HIGH",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Test Location, Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "localLevel": "Kathmandu",
+    "wardNumber": 1,
+    "reporterName": "E2E Test",
+    "reporterPhone": "+977-9800000002",
+    "occurredAt": "2026-12-22T05:28:37.477Z",
+    "id": "inc-1797917317477-vl5n202fo",
+    "reportedAt": "2026-12-22T05:28:37.477Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection",
+    "verifiedAt": "2026-12-22T08:16:55.474Z",
+    "updatedAt": "2026-12-22T08:16:55.474Z"
+  },
+  {
+    "title": "Test AI Pipeline Incident",
+    "description": "Landslide in Pokhara blocked highway, 50 vehicles stranded, no casualties",
+    "hazardCategory": "LANDSLIDE",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "MODERATE",
+    "latitude": 28.2,
+    "longitude": 83.95,
+    "locationName": "Pokhara Highway",
+    "province": "Gandaki",
+    "district": "Kaski",
+    "localLevel": "Pokhara",
+    "wardNumber": 10,
+    "reporterName": "Test User",
+    "reporterPhone": "+977-9800000001",
+    "occurredAt": "2026-12-22T05:20:59.603Z",
+    "id": "inc-1797916859603-13r6ttm1m",
+    "reportedAt": "2026-12-22T05:20:59.603Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified by test",
+    "verifiedAt": "2026-12-22T05:21:24.587Z",
+    "updatedAt": "2026-12-22T05:21:24.587Z"
+  },
+  {
+    "title": "Test Persistence Incident",
+    "description": "Testing file-based persistence for incidents",
+    "hazardCategory": "FLOOD",
+    "severity": 2,
+    "status": "REJECTED",
+    "urgency": "LOW",
+    "latitude": 27.7,
+    "longitude": 85.3,
+    "locationName": "Test Location, Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "localLevel": "Kathmandu",
+    "wardNumber": 1,
+    "reporterName": "Test User",
+    "reporterPhone": "+977-9800000000",
+    "occurredAt": "2026-12-22T10:00:00Z",
+    "id": "inc-1797915691678-vr2vwqb7g",
+    "reportedAt": "2026-12-22T05:01:31.678Z",
+    "verificationStatus": "REJECTED",
+    "verificationNotes": "Test rejection",
+    "verifiedAt": "2026-12-22T08:27:00.661Z",
+    "updatedAt": "2026-12-22T08:27:00.661Z"
+  },
+  {
+    "id": "demo-1",
+    "title": "Major Flood in Sunsari District",
+    "description": "Heavy monsoon rainfall caused the Koshi River to breach its banks, flooding multiple villages in Sunsari district. Approximately 500 households affected. Emergency shelters established at local schools.",
+    "hazardCategory": "FLOOD",
+    "severity": 4,
+    "status": "VERIFIED",
+    "urgency": "CRITICAL",
+    "latitude": 26.66,
+    "longitude": 87.16,
+    "locationName": "Barahachhetra, Sunsari",
+    "province": "Koshi",
+    "district": "Sunsari",
+    "localLevel": "Barahachhetra",
+    "wardNumber": 5,
+    "reporterName": "Ram Sharma",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "reporterEmail": "ram.sharma@example.com",
+    "occurredAt": "2026-07-15T06:30:00Z",
+    "reportedAt": "2026-07-15T07:15:00Z",
+    "verifiedAt": "2026-07-15T10:30:00Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Confirmed by district disaster management committee. Water levels receding.",
+    "aiAnalysis": {
+      "classification": {
+        "hazardCategory": "FLOOD",
+        "confidence": 0.95,
+        "reasoning": "Description mentions river breach, monsoon rainfall, flooding villages - classic flood indicators",
+        "alternativeCategories": [
+          {
+            "category": "LANDSLIDE",
+            "confidence": 0.03
+          },
+          {
+            "category": "STORM",
+            "confidence": 0.02
+          }
+        ],
+        "severityEstimate": 4,
+        "keywords": [
+          "monsoon",
+          "river breach",
+          "flooding",
+          "households affected",
+          "emergency shelters"
+        ]
+      },
+      "extraction": {
+        "casualties": {
+          "deaths": 2,
+          "injured": 12,
+          "missing": 5
+        },
+        "affected": {
+          "families": 500,
+          "individuals": 2500,
+          "households": 500
+        },
+        "infrastructure": {
+          "housesDestroyed": 45,
+          "housesDamaged": 280,
+          "roadsAffected": [
+            "Mahendra Highway section",
+            "Local village roads"
+          ],
+          "bridgesAffected": [
+            "Koshi bridge approach"
+          ],
+          "schoolsAffected": 3,
+          "healthFacilitiesAffected": 1
+        },
+        "locationDetails": {
+          "specificLocation": "Barahachhetra municipality, wards 4-6",
+          "coordinates": {
+            "lat": 26.66,
+            "lng": 87.16
+          }
+        },
+        "responseActions": [
+          "Emergency shelters at schools",
+          "Rescue boats deployed",
+          "Relief distribution started"
+        ],
+        "needs": [
+          "Food",
+          "Clean water",
+          "Medical supplies",
+          "Temporary shelter",
+          "Sanitation"
+        ],
+        "language": "en"
+      },
+      "summary": {
+        "summaryEn": "Koshi River breach in Sunsari district has flooded multiple villages affecting 500 households. Two confirmed deaths, 12 injured, 5 missing. Emergency response underway with shelters established.",
+        "summaryNe": "सुनसरी जिल्लामा कोशी नदीको किनार फाटेर ठाउँठाउँ बाढ पारेको छ। ५०० घरपरिवार प्रभावित। २ जनाको मृत्यु, १२ घाइते, ५ लापता। आपतकालीन प्रतिक्रिया सुरु।",
+        "keyPoints": [
+          "500 households affected across multiple villages",
+          "2 deaths, 12 injured, 5 missing",
+          "Emergency shelters operational at local schools",
+          "Rescue boats deployed for evacuation",
+          "Relief distribution initiated"
+        ],
+        "urgencyIndicators": [
+          "Rising water levels",
+          "Continued rainfall forecast",
+          "Isolated communities"
+        ]
+      },
+      "triage": {
+        "priority": "CRITICAL",
+        "recommendedActions": [
+          {
+            "action": "Immediate evacuation of remaining at-risk communities",
+            "urgency": "IMMEDIATE",
+            "suggestedResources": [
+              "RESCUE_TEAM",
+              "AMBULANCE",
+              "EVACUATION_CENTER"
+            ]
+          },
+          {
+            "action": "Deploy medical teams to emergency shelters",
+            "urgency": "IMMEDIATE",
+            "suggestedResources": [
+              "MEDICAL_FACILITY",
+              "RESCUE_TEAM"
+            ]
+          },
+          {
+            "action": "Establish clean water and sanitation facilities",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "WATER_SUPPLY",
+              "COMMUNICATION"
+            ]
+          },
+          {
+            "action": "Coordinate with district disaster management committee for relief distribution",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "FOOD_SUPPLY",
+              "COMMUNICATION"
+            ]
+          }
+        ],
+        "riskFactors": [
+          "Continued heavy rainfall forecast",
+          "Potential for further river breach",
+          "Waterborne disease risk",
+          "Isolated communities without communication"
+        ],
+        "confidence": 0.92,
+        "requiresHumanReview": true,
+        "reviewReason": "Critical priority always requires human verification before resource dispatch"
+      }
+    },
+    "aiProcessedAt": "2026-07-15T07:20:00Z"
+  },
+  {
+    "id": "demo-2",
+    "title": "Landslide Blocks Highway in Dhading",
+    "description": "A major landslide occurred on the Prithvi Highway in Dhading district, completely blocking both lanes. Approximately 200 vehicles stranded. No casualties reported but road clearance expected to take 2-3 days.",
+    "hazardCategory": "LANDSLIDE",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.88,
+    "longitude": 84.9,
+    "locationName": "Muralibhanjyang, Dhading",
+    "province": "Bagmati",
+    "district": "Dhading",
+    "localLevel": "Muralibhanjyang",
+    "wardNumber": 3,
+    "reporterName": "Traffic Police Dhading",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-07-14T14:20:00Z",
+    "reportedAt": "2026-07-14T14:45:00Z",
+    "verifiedAt": "2026-07-14T16:00:00Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Verified by traffic police. Alternative route via Mugling-Narayanghat advised.",
+    "aiAnalysis": {
+      "classification": {
+        "hazardCategory": "LANDSLIDE",
+        "confidence": 0.98,
+        "reasoning": "Explicit mention of landslide blocking highway, road clearance timeline - clear landslide event",
+        "alternativeCategories": [
+          {
+            "category": "ROAD_ACCIDENT",
+            "confidence": 0.01
+          },
+          {
+            "category": "STRUCTURAL_COLLAPSE",
+            "confidence": 0.01
+          }
+        ],
+        "severityEstimate": 3,
+        "keywords": [
+          "landslide",
+          "highway blocked",
+          "vehicles stranded",
+          "road clearance",
+          "alternative route"
+        ]
+      },
+      "extraction": {
+        "casualties": {
+          "deaths": 0,
+          "injured": 0,
+          "missing": 0
+        },
+        "affected": {
+          "families": 0,
+          "individuals": 500,
+          "households": 0
+        },
+        "infrastructure": {
+          "housesDestroyed": 0,
+          "housesDamaged": 0,
+          "roadsAffected": [
+            "Prithvi Highway (both lanes)"
+          ],
+          "bridgesAffected": [],
+          "schoolsAffected": 0,
+          "healthFacilitiesAffected": 0
+        },
+        "locationDetails": {
+          "specificLocation": "Prithvi Highway, Muralibhanjyang area",
+          "coordinates": {
+            "lat": 27.88,
+            "lng": 84.9
+          }
+        },
+        "responseActions": [
+          "Heavy machinery deployed for clearance",
+          "Traffic diverted via alternative route",
+          "Stranded passengers provided water/food"
+        ],
+        "needs": [
+          "Heavy equipment",
+          "Fuel",
+          "Food/water for stranded travelers"
+        ],
+        "language": "en"
+      },
+      "summary": {
+        "summaryEn": "Major landslide blocks Prithvi Highway in Dhading, stranding 200+ vehicles. No casualties. Clearance expected in 2-3 days. Traffic diverted via Mugling-Narayanghat route.",
+        "summaryNe": "धादिङमा पृथ्वी राजमार्ग पहिरोले अवरुद्ध गरेको छ। २०० भन्दा बढी सवारी साधन अटकेका छन्। मानिस क्षति भएको छैन। २-३ दिनमा खोल्ने अनुमान।",
+        "keyPoints": [
+          "Prithvi Highway completely blocked at Muralibhanjyang",
+          "200+ vehicles stranded",
+          "Zero casualties reported",
+          "Alternative route via Mugling-Narayanghat active",
+          "Heavy machinery deployed for clearance"
+        ],
+        "urgencyIndicators": [
+          "Major transport corridor disrupted",
+          "Monsoon continues, further slides possible",
+          "Stranded travelers need support"
+        ]
+      },
+      "triage": {
+        "priority": "HIGH",
+        "recommendedActions": [
+          {
+            "action": "Expedite road clearance with additional heavy machinery",
+            "urgency": "IMMEDIATE",
+            "suggestedResources": [
+              "RESCUE_TEAM",
+              "COMMUNICATION"
+            ]
+          },
+          {
+            "action": "Provide food, water, medical aid to stranded travelers",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "FOOD_SUPPLY",
+              "WATER_SUPPLY",
+              "MEDICAL_FACILITY"
+            ]
+          },
+          {
+            "action": "Monitor slope stability for secondary slides",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "RESCUE_TEAM"
+            ]
+          },
+          {
+            "action": "Coordinate traffic management on alternative routes",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "COMMUNICATION",
+              "POLICE_STATION"
+            ]
+          }
+        ],
+        "riskFactors": [
+          "Continued rainfall may trigger secondary slides",
+          "Slope instability",
+          "Economic impact of highway closure"
+        ],
+        "confidence": 0.95,
+        "requiresHumanReview": true,
+        "reviewReason": "High priority requires human verification before major resource allocation"
+      }
+    },
+    "aiProcessedAt": "2026-07-14T14:50:00Z"
+  },
+  {
+    "id": "demo-3",
+    "title": "Building Fire in Kathmandu Market",
+    "description": "Fire broke out in a commercial building at Asan market area in Kathmandu. 15 shops damaged. Fire brigade controlled the fire after 3 hours. No casualties but significant property loss.",
+    "hazardCategory": "FIRE",
+    "severity": 3,
+    "status": "VERIFIED",
+    "urgency": "HIGH",
+    "latitude": 27.7,
+    "longitude": 85.31,
+    "locationName": "Asan, Kathmandu",
+    "province": "Bagmati",
+    "district": "Kathmandu",
+    "localLevel": "Kathmandu",
+    "wardNumber": 30,
+    "reporterName": "Mohan Lal Shrestha",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-07-13T22:15:00Z",
+    "reportedAt": "2026-07-13T22:30:00Z",
+    "verificationStatus": "APPROVED",
+    "aiAnalysis": {
+      "classification": {
+        "hazardCategory": "FIRE",
+        "confidence": 0.97,
+        "reasoning": "Explicit mention of fire, commercial building, fire brigade response - clear fire incident",
+        "alternativeCategories": [
+          {
+            "category": "CHEMICAL_SPILL",
+            "confidence": 0.02
+          },
+          {
+            "category": "STRUCTURAL_COLLAPSE",
+            "confidence": 0.01
+          }
+        ],
+        "severityEstimate": 3,
+        "keywords": [
+          "fire",
+          "commercial building",
+          "shops damaged",
+          "fire brigade",
+          "property loss"
+        ]
+      },
+      "extraction": {
+        "casualties": {
+          "deaths": 0,
+          "injured": 0,
+          "missing": 0
+        },
+        "affected": {
+          "families": 15,
+          "individuals": 60,
+          "households": 15
+        },
+        "infrastructure": {
+          "housesDestroyed": 0,
+          "housesDamaged": 15,
+          "roadsAffected": [],
+          "bridgesAffected": [],
+          "schoolsAffected": 0,
+          "healthFacilitiesAffected": 0
+        },
+        "locationDetails": {
+          "specificLocation": "Asan market area, Kathmandu Metropolitan City ward 30",
+          "coordinates": {
+            "lat": 27.7,
+            "lng": 85.31
+          }
+        },
+        "responseActions": [
+          "Fire brigade responded",
+          "Fire controlled after 3 hours",
+          "Area cordoned off"
+        ],
+        "needs": [
+          "Damage assessment",
+          "Business recovery support",
+          "Fire safety inspection"
+        ],
+        "language": "en"
+      },
+      "summary": {
+        "summaryEn": "Commercial building fire at Asan market, Kathmandu damaged 15 shops. No casualties. Fire controlled after 3 hours. Significant property damage estimated.",
+        "summaryNe": "काठमाडौं असान बजारमा व्यावसायिक भवनमा आगोलाग्दा १५ पसल क्षतिग्रस्त। मानिस क्षति नभएको। ३ घण्टापछि आगो नियन्त्रणमा।",
+        "keyPoints": [
+          "15 commercial shops damaged in Asan market",
+          "Zero casualties",
+          "Fire controlled after 3-hour operation",
+          "Significant property loss",
+          "Cause under investigation"
+        ],
+        "urgencyIndicators": [
+          "Dense urban area risk",
+          "Potential for spread to adjacent buildings",
+          "Economic impact on small businesses"
+        ]
+      },
+      "triage": {
+        "priority": "HIGH",
+        "recommendedActions": [
+          {
+            "action": "Conduct structural safety assessment of affected buildings",
+            "urgency": "IMMEDIATE",
+            "suggestedResources": [
+              "RESCUE_TEAM",
+              "FIRE_STATION"
+            ]
+          },
+          {
+            "action": "Provide temporary relocation support for affected businesses",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "SHELTER",
+              "COMMUNICATION"
+            ]
+          },
+          {
+            "action": "Investigate fire cause and enforce fire safety compliance",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "POLICE_STATION",
+              "FIRE_STATION"
+            ]
+          },
+          {
+            "action": "Coordinate compensation/insurance claims process",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "COMMUNICATION"
+            ]
+          }
+        ],
+        "riskFactors": [
+          "Old building stock in dense market area",
+          "Electrical wiring hazards",
+          "Limited fire access in narrow streets"
+        ],
+        "confidence": 0.93,
+        "requiresHumanReview": true,
+        "reviewReason": "High priority requires human verification before resource dispatch"
+      }
+    },
+    "aiProcessedAt": "2026-07-13T22:35:00Z",
+    "verificationNotes": "Test verification",
+    "verifiedAt": "2026-12-22T07:27:45.963Z",
+    "updatedAt": "2026-12-22T07:27:45.963Z"
+  },
+  {
+    "id": "demo-4",
+    "title": "Earthquake Tremor Felt in Western Nepal",
+    "description": "A magnitude 4.2 earthquake with epicenter near Surkhet was felt across Karnali and Lumbini provinces. No damage reported. Citizens reported shaking for 10-15 seconds.",
+    "hazardCategory": "EARTHQUAKE",
+    "severity": 2,
+    "status": "VERIFIED",
+    "urgency": "LOW",
+    "latitude": 28.6,
+    "longitude": 81.62,
+    "locationName": "Surkhet, Karnali",
+    "province": "Karnali",
+    "district": "Surkhet",
+    "localLevel": "Birendranagar",
+    "wardNumber": 8,
+    "reporterName": "National Seismological Center",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-07-12T08:45:00Z",
+    "reportedAt": "2026-07-12T09:00:00Z",
+    "verifiedAt": "2026-07-12T09:30:00Z",
+    "verificationStatus": "APPROVED",
+    "verificationNotes": "Confirmed by National Seismological Center. Magnitude 4.2, depth 15km. No damage reports received.",
+    "aiAnalysis": {
+      "classification": {
+        "hazardCategory": "EARTHQUAKE",
+        "confidence": 0.99,
+        "reasoning": "Official seismological report with magnitude, epicenter, depth - definitive earthquake classification",
+        "alternativeCategories": [],
+        "severityEstimate": 2,
+        "keywords": [
+          "earthquake",
+          "magnitude 4.2",
+          "epicenter",
+          "surkhet",
+          "tremor",
+          "shaking"
+        ]
+      },
+      "extraction": {
+        "casualties": {
+          "deaths": 0,
+          "injured": 0,
+          "missing": 0
+        },
+        "affected": {
+          "families": 0,
+          "individuals": 0,
+          "households": 0
+        },
+        "infrastructure": {
+          "housesDestroyed": 0,
+          "housesDamaged": 0,
+          "roadsAffected": [],
+          "bridgesAffected": [],
+          "schoolsAffected": 0,
+          "healthFacilitiesAffected": 0
+        },
+        "locationDetails": {
+          "specificLocation": "Epicenter near Birendranagar, Surkhet district",
+          "coordinates": {
+            "lat": 28.6,
+            "lng": 81.62
+          }
+        },
+        "responseActions": [
+          "Seismological monitoring continued",
+          "Public advisory issued",
+          "Building inspections in epicenter area"
+        ],
+        "needs": [
+          "Continued monitoring",
+          "Public awareness on earthquake preparedness"
+        ],
+        "language": "en"
+      },
+      "summary": {
+        "summaryEn": "Magnitude 4.2 earthquake near Surkhet felt across western Nepal. No damage or casualties reported. Depth 15km. Monitoring continues.",
+        "summaryNe": "सुर्खेट नजिक रिक्टर ४.२ तीव्रताको भूकम्प पश्चिम नेपालमा महसूस गरिएको। क्षति वा मानिस नोक्सानी नभएको। गहराई १५ किमी।",
+        "keyPoints": [
+          "Magnitude 4.2, depth 15km",
+          "Epicenter near Surkhet",
+          "Felt across Karnali and Lumbini provinces",
+          "Zero damage or casualties",
+          "Monitoring continues"
+        ],
+        "urgencyIndicators": [
+          "Aftershocks possible",
+          "Building vulnerability in region"
+        ]
+      },
+      "triage": {
+        "priority": "LOW",
+        "recommendedActions": [
+          {
+            "action": "Continue seismological monitoring for aftershocks",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "COMMUNICATION"
+            ]
+          },
+          {
+            "action": "Issue public advisory on earthquake preparedness",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "COMMUNICATION"
+            ]
+          },
+          {
+            "action": "Conduct rapid visual inspection of critical infrastructure in epicenter area",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "RESCUE_TEAM"
+            ]
+          }
+        ],
+        "riskFactors": [
+          "Aftershock probability",
+          "Existing building vulnerability"
+        ],
+        "confidence": 0.99,
+        "requiresHumanReview": true,
+        "reviewReason": "All AI analyses require human review per protocol"
+      }
+    },
+    "aiProcessedAt": "2026-07-12T09:05:00Z"
+  },
+  {
+    "id": "demo-5",
+    "title": "Lightning Strike Kills Farmer in Rupandehi",
+    "description": "A farmer was killed and two others injured by lightning while working in paddy fields in Rupandehi district. Incident occurred during afternoon thunderstorm.",
+    "hazardCategory": "LIGHTNING",
+    "severity": 3,
+    "status": "REJECTED",
+    "urgency": "MODERATE",
+    "latitude": 27.5,
+    "longitude": 83.45,
+    "locationName": "Siddharthanagar, Rupandehi",
+    "province": "Lumbini",
+    "district": "Rupandehi",
+    "localLevel": "Siddharthanagar",
+    "wardNumber": 12,
+    "reporterName": "Local Police",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-07-11T15:30:00Z",
+    "reportedAt": "2026-07-11T16:00:00Z",
+    "verificationStatus": "REJECTED",
+    "aiAnalysis": {
+      "classification": {
+        "hazardCategory": "LIGHTNING",
+        "confidence": 0.96,
+        "reasoning": "Explicit mention of lightning strike, casualties during thunderstorm - clear lightning incident",
+        "alternativeCategories": [
+          {
+            "category": "STORM",
+            "confidence": 0.04
+          }
+        ],
+        "severityEstimate": 3,
+        "keywords": [
+          "lightning",
+          "thunderstorm",
+          "farmer killed",
+          "paddy field",
+          "injured"
+        ]
+      },
+      "extraction": {
+        "casualties": {
+          "deaths": 1,
+          "injured": 2,
+          "missing": 0
+        },
+        "affected": {
+          "families": 3,
+          "individuals": 3,
+          "households": 3
+        },
+        "infrastructure": {
+          "housesDestroyed": 0,
+          "housesDamaged": 0,
+          "roadsAffected": [],
+          "bridgesAffected": [],
+          "schoolsAffected": 0,
+          "healthFacilitiesAffected": 0
+        },
+        "locationDetails": {
+          "specificLocation": "Paddy fields near Siddharthanagar",
+          "coordinates": {
+            "lat": 27.5,
+            "lng": 83.45
+          }
+        },
+        "responseActions": [
+          "Police investigation",
+          "Bodies sent for post-mortem",
+          "Injured taken to hospital"
+        ],
+        "needs": [
+          "Family support",
+          "Medical care for injured",
+          "Lightning safety awareness"
+        ],
+        "language": "en"
+      },
+      "summary": {
+        "summaryEn": "Lightning strike in Rupandehi paddy fields kills one farmer, injures two others during afternoon thunderstorm. Victims taken to hospital.",
+        "summaryNe": "रुपन्देहीको धानमा बिजुली चम्काउँदा एक किसानको मृत्यु, दुई घाइते। दिउँसो आँधीपानीको समयमा घटना।",
+        "keyPoints": [
+          "1 death, 2 injured from lightning strike",
+          "Occurred in paddy fields during thunderstorm",
+          "Victims transported to hospital",
+          "Police investigation underway"
+        ],
+        "urgencyIndicators": [
+          "Monsoon thunderstorms continuing",
+          "Agricultural workers at high risk"
+        ]
+      },
+      "triage": {
+        "priority": "MODERATE",
+        "recommendedActions": [
+          {
+            "action": "Provide compensation support to affected families",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "COMMUNICATION",
+              "MEDICAL_FACILITY"
+            ]
+          },
+          {
+            "action": "Conduct lightning safety awareness campaign for farmers",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "COMMUNICATION"
+            ]
+          },
+          {
+            "action": "Ensure medical treatment for injured",
+            "urgency": "IMMEDIATE",
+            "suggestedResources": [
+              "MEDICAL_FACILITY",
+              "AMBULANCE"
+            ]
+          }
+        ],
+        "riskFactors": [
+          "Continued monsoon thunderstorms",
+          "Outdoor agricultural workers vulnerable",
+          "Limited early warning for localized strikes"
+        ],
+        "confidence": 0.91,
+        "requiresHumanReview": true,
+        "reviewReason": "Moderate priority requires human verification"
+      }
+    },
+    "aiProcessedAt": "2026-07-11T16:05:00Z",
+    "verificationNotes": "Test rejection",
+    "verifiedAt": "2026-12-22T07:28:00.859Z",
+    "updatedAt": "2026-12-22T07:28:00.859Z"
+  },
+  {
+    "id": "demo-6",
+    "title": "Storm Damages Homes in Kailali",
+    "description": "Severe storm with high winds damaged roofs of 30+ houses in Kailali district. Fallen trees blocked local roads. No casualties reported. Power supply disrupted in affected areas.",
+    "hazardCategory": "STORM",
+    "severity": 2,
+    "status": "REJECTED",
+    "urgency": "MODERATE",
+    "latitude": 28.75,
+    "longitude": 80.6,
+    "locationName": "Dhangadhi, Kailali",
+    "province": "Sudurpashchim",
+    "district": "Kailali",
+    "localLevel": "Dhangadhi",
+    "wardNumber": 7,
+    "reporterName": "Ward Chairperson",
+    "reporterPhone": "+977-98XXXXXXXX",
+    "occurredAt": "2026-07-10T19:00:00Z",
+    "reportedAt": "2026-07-10T20:30:00Z",
+    "verificationStatus": "REJECTED",
+    "aiAnalysis": {
+      "classification": {
+        "hazardCategory": "STORM",
+        "confidence": 0.94,
+        "reasoning": "Severe storm with high winds, roof damage, fallen trees - classic storm/wind event",
+        "alternativeCategories": [
+          {
+            "category": "FIRE",
+            "confidence": 0.03
+          },
+          {
+            "category": "OTHER",
+            "confidence": 0.03
+          }
+        ],
+        "severityEstimate": 2,
+        "keywords": [
+          "storm",
+          "high winds",
+          "roof damage",
+          "fallen trees",
+          "power disruption",
+          "roads blocked"
+        ]
+      },
+      "extraction": {
+        "casualties": {
+          "deaths": 0,
+          "injured": 0,
+          "missing": 0
+        },
+        "affected": {
+          "families": 35,
+          "individuals": 175,
+          "households": 35
+        },
+        "infrastructure": {
+          "housesDestroyed": 0,
+          "housesDamaged": 35,
+          "roadsAffected": [
+            "Local village roads (trees)"
+          ],
+          "bridgesAffected": [],
+          "schoolsAffected": 1,
+          "healthFacilitiesAffected": 0
+        },
+        "locationDetails": {
+          "specificLocation": "Dhangadhi sub-metropolitan city, wards 6-8",
+          "coordinates": {
+            "lat": 28.75,
+            "lng": 80.6
+          }
+        },
+        "responseActions": [
+          "Tree clearance from roads started",
+          "Emergency roof tarpaulins distributed",
+          "Power restoration crews dispatched"
+        ],
+        "needs": [
+          "Roofing materials",
+          "Tree clearance equipment",
+          "Power restoration",
+          "Temporary shelter"
+        ],
+        "language": "en"
+      },
+      "summary": {
+        "summaryEn": "Severe storm in Kailali damages 35+ house roofs, blocks roads with fallen trees. No casualties. Power disrupted. Emergency tarpaulins distributed.",
+        "summaryNe": "कैलालीमा प्रचण्ड आँधीले ३५ भन्दा बढी घरका छान्नो क्षतिग्रस्त गरेको। रुख पर्ने बाटो अवरुद्ध। मानिस क्षति नभएको। बिजुली बाधित।",
+        "keyPoints": [
+          "35+ houses with roof damage",
+          "Roads blocked by fallen trees",
+          "Power supply disrupted",
+          "Zero casualties",
+          "Emergency tarpaulins distributed"
+        ],
+        "urgencyIndicators": [
+          "Exposed households to elements",
+          "Power outage affecting communications",
+          "Further storms forecast"
+        ]
+      },
+      "triage": {
+        "priority": "MODERATE",
+        "recommendedActions": [
+          {
+            "action": "Distribute emergency shelter materials (tarpaulins, ropes)",
+            "urgency": "IMMEDIATE",
+            "suggestedResources": [
+              "SHELTER",
+              "EVACUATION_CENTER"
+            ]
+          },
+          {
+            "action": "Clear roads and restore power supply",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "COMMUNICATION",
+              "POWER_SUPPLY",
+              "RESCUE_TEAM"
+            ]
+          },
+          {
+            "action": "Assess structural damage to homes",
+            "urgency": "URGENT",
+            "suggestedResources": [
+              "RESCUE_TEAM"
+            ]
+          },
+          {
+            "action": "Monitor weather for further storm activity",
+            "urgency": "SCHEDULED",
+            "suggestedResources": [
+              "COMMUNICATION"
+            ]
+          }
+        ],
+        "riskFactors": [
+          "Further storms forecast",
+          "Exposed households vulnerable to rain",
+          "Power outage hampers communication"
+        ],
+        "confidence": 0.89,
+        "requiresHumanReview": true,
+        "reviewReason": "Moderate priority requires human verification"
+      }
+    },
+    "aiProcessedAt": "2026-07-10T20:35:00Z",
+    "verificationNotes": "Test rejection from API",
+    "verifiedAt": "2026-12-22T08:34:37.264Z",
+    "updatedAt": "2026-12-22T08:34:37.264Z"
+  }
+]
