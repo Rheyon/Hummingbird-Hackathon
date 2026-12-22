@@ -18,7 +18,7 @@ JEEVAN is a ONE-DAY hackathon MVP for Nepal Disaster Intelligence and Emergency 
   - Bilingual summarization (English/Nepali Devanagari)
   - Triage/priority with recommended actions
 - **Bilingual Interface** - EN/NE toggle throughout UI
-- **Demo Data** - 6 pre-loaded incidents with full AI analysis
+- **Demo Data** - 44 pre-loaded incidents with full AI analysis
 - **Demo Disclaimers** - On all pages indicating AI uses local LLM
 
 ### Tech Stack
@@ -63,10 +63,13 @@ For AI classification, extraction, summarization, and triage to use LLMs instead
    # Configure your models and authentication, then start the server
    ```
 
-2. Set environment variables:
+2. Set environment variables (use either auth method):
    ```bash
    export FREE_LLM_API_URL=http://127.0.0.1:31415/v1/chat/completions
-   export ANTHROPIC_AUTH_TOKEN=your-auth-token-here  # Used as Bearer token
+   # Option 1: Anthropic-compatible token
+   export ANTHROPIC_AUTH_TOKEN=your-auth-token-here
+   # Option 2: FreeLLM API key
+   export FREE_LLM_API_KEY=your-api-key-here
    ```
 
 3. The app uses `model: "auto"` for automatic model routing.
@@ -137,7 +140,18 @@ CRITICAL, HIGH, MODERATE, LOW
 
 ## Demo Incidents
 
-6 pre-loaded incidents covering: FLOOD, LANDSLIDE, FIRE, EARTHQUAKE, LIGHTNING, STORM with full AI analysis.
+44 pre-loaded incidents covering all 20 BIPAD hazard categories (FLOOD, LANDSLIDE, FIRE, EARTHQUAKE, LIGHTNING, STORM, AVALANCHE, DROUGHT, HEATWAVE, COLDWAVE, EPIDEMIC, ANIMAL_INCIDENT, STRUCTURAL_COLLAPSE, ROAD_ACCIDENT, AIR_ACCIDENT, WATER_ACCIDENT, CHEMICAL_SPILL, RADIATION, EXPLOSION, OTHER) with full AI analysis.
+
+## Notifications
+
+- **Discord Webhook Integration** - Critical and HIGH urgency incidents trigger Discord notifications upon verification (VERIFIED status)
+- **Test Mode** - `OPENCLAW_TEST_MODE=true` prevents real alerts (safe for demo)
+- **Bilingual Messages** - English and Nepali (Devanagari) support
+- Configuration:
+  ```bash
+  OPENCLAW_WEBHOOK_URL=https://discord.com/api/webhooks/...
+  OPENCLAW_TEST_MODE=true
+  ```
 
 ## License
 

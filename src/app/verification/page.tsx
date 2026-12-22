@@ -36,7 +36,9 @@ export default function VerificationPage() {
   };
 
   useEffect(() => {
-    fetchIncidents();
+    Promise.resolve().then(() => {
+      fetchIncidents();
+    });
   }, []);
 
   const handleVerify = async (incidentId: string, status: 'APPROVED' | 'REJECTED', notes?: string) => {

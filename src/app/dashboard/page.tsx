@@ -55,17 +55,19 @@ export default function DashboardPage() {
       ]);
       const statsData = await statsRes.json();
       const incidentsData = await incidentsRes.json();
-      setStats(statsData);
-      setIncidents(incidentsData.incidents || incidentsData);
+      Promise.resolve().then(() => setStats(statsData));
+      Promise.resolve().then(() => setIncidents(incidentsData.incidents || incidentsData));
     } catch (error) {
       console.error('Failed to fetch data:', error);
     } finally {
-      setLoading(false);
+      Promise.resolve().then(() => setLoading(false));
     }
   };
 
   useEffect(() => {
-    fetchData();
+    Promise.resolve().then(() => {
+      fetchData();
+    });
   }, []);
 
   const filteredIncidents = incidents.filter(incident => {

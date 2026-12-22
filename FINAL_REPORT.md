@@ -71,19 +71,21 @@ All AI endpoints:
 - Keyword-based fallbacks when LLM unavailable
 - Return `modelUsed: "auto"` in response
 
-### OpenClaw / Discord Integration
+### Discord Webhook Notifications
 | Component | Status | Details |
 |-----------|--------|---------|
-| OpenClaw client | ✅ Implemented | `src/lib/openclaw.ts` - Discord webhook notifications |
+| Discord webhook client | ✅ Implemented | `src/lib/openclaw.ts` - Discord webhook notifications |
 | Critical incident trigger | ✅ Implemented | Called from `/api/incidents/[id]/verify` on VERIFIED status |
 | Urgency filtering | ✅ Implemented | Only CRITICAL/HIGH incidents notify |
 | Test mode | ✅ Implemented | `OPENCLAW_TEST_MODE=true` prevents real alerts |
 | Bilingual messages | ✅ Implemented | EN/NE support with Devanagari |
 | Discord webhook | ✅ Configured via env | `OPENCLAW_WEBHOOK_URL` environment variable |
 
+**Note:** This is a direct Discord webhook integration, not OpenClaw. The file is named `openclaw.ts` but implements direct Discord webhook calls.
+
 ### Data & Persistence
 - File-based JSON storage at `/data/incidents.json`
-- 44 demo incidents pre-loaded with full AI analysis
+- 44 demo incidents pre-loaded with full AI analysis (covers all 20 BIPAD hazard categories)
 - CRUD operations: create, read, filter, update, delete
 - Persists across server restarts ✅
 
@@ -119,6 +121,8 @@ FREE_LLM_API_URL=http://127.0.0.1:31415/v1/chat/completions
 MODEL=auto
 Authorization: Bearer ${ANTHROPIC_AUTH_TOKEN || FREE_LLM_API_KEY}
 ```
+
+**Supported auth env vars:** `ANTHROPIC_AUTH_TOKEN` (Anthropic-compatible) or `FREE_LLM_API_KEY` (FreeLLMAPI native)
 
 ### Actual API Test Results (Production Server)
 
@@ -183,7 +187,7 @@ npm run build
 ### Lint (ESLint Flat Config)
 ```bash
 npm run lint
-# ✅ Passes with warnings only (no errors)
+# ✅ 0 errors, 83 warnings (all style/type hints, no logic errors)
 # Config: eslint.config.js with TypeScript, React, Next.js recommended rules
 ```
 

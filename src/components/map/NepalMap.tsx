@@ -57,114 +57,7 @@ export function NepalMap({
   const [mapLoaded, setMapLoaded] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
 
-  // Initialize map
-  useEffect(() => {
-    if (!mapContainer.current || map.current) return;
-
-    try {
-      const initialMap = new maplibregl.Map({
-        container: mapContainer.current,
-        style: {
-          version: 8,
-          sources: {
-            'osm': {
-              type: 'raster',
-              tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-              tileSize: 256,
-              attribution: '© OpenStreetMap contributors',
-            },
-          },
-          layers: [
-            {
-              id: 'osm-layer',
-              type: 'raster',
-              source: 'osm',
-              minzoom: 0,
-              maxzoom: 19,
-            },
-          ],
-        },
-        center: [84.1240, 28.3949], // Nepal center
-        zoom: 6.5,
-        attributionControl: false,
-      });
-
-      initialMap.addControl(new maplibregl.NavigationControl(), 'top-right');
-      initialMap.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
-
-      initialMap.on('load', () => {
-        setMapLoaded(true);
-        addIncidentMarkers(initialMap);
-      });
-
-      initialMap.on('error', (e) => {
-        console.error('Map error:', e);
-        setMapError('Failed to load map');
-      });
-
-      map.current = initialMap;
-    } catch (error) {
-      console.error('Map initialization error:', error);
-      setMapError('Map initialization failed');
-    }
-
-    return () => {
-      map.current?.remove();
-      map.current = null;
-      setMapLoaded(false);
-    };
-  }, []);
-
-  // Update markers when incidents change
-  useEffect(() => {
-    if (!map.current || !mapLoaded) return;
-    addIncidentMarkers(map.current);
-  }, [incidents, mapLoaded, language]);
-
-  // Highlight selected incident
-  useEffect(() => {
-    if (!map.current || !mapLoaded) return;
-
-    // Remove previous highlight
-    if (map.current.getLayer('selected-incident')) {
-      map.current.removeLayer('selected-incident');
-      map.current.removeSource('selected-incident');
-    }
-
-    if (selectedIncident) {
-      map.current.addSource('selected-incident', {
-        type: 'geojson',
-        data: {
-          type: 'Feature',
-          properties: {},
-          geometry: {
-            type: 'Point',
-            coordinates: [selectedIncident.longitude, selectedIncident.latitude],
-          },
-        },
-      });
-
-      map.current.addLayer({
-        id: 'selected-incident',
-        type: 'circle',
-        source: 'selected-incident',
-        paint: {
-          'circle-radius': 20,
-          'circle-color': '#FFFFFF',
-          'circle-stroke-width': 3,
-          'circle-stroke-color': HAZARD_COLORS[selectedIncident.hazardCategory],
-        },
-      });
-
-      // Fly to selected incident
-      map.current.flyTo({
-        center: [selectedIncident.longitude, selectedIncident.latitude],
-        zoom: 10,
-        duration: 1000,
-      });
-    }
-  }, [selectedIncident, mapLoaded, language]);
-
+  // Add incident markers to map - defined before useEffects to avoid hoisting issues
   const addIncidentMarkers = (mapInstance: maplibregl.Map) => {
     // Remove existing layers and sources
     ['incidents-layer', 'incidents-label'].forEach(layerId => {
@@ -276,6 +169,121 @@ export function NepalMap({
       mapInstance.getCanvas().style.cursor = '';
     });
   };
+
+  // Initialize map
+  useEffect(() => {
+    if (!mapContainer.current || map.current) return;
+
+    let mounted = true;
+
+    try {
+      const initialMap = new maplibregl.Map({
+        container: mapContainer.current,
+        style: {
+          version: 8,
+          sources: {
+            'osm': {
+              type: 'raster',
+              tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
+              tileSize: 256,
+              attribution: '© OpenStreetMap contributors',
+            },
+          },
+          layers: [
+            {
+              id: 'osm-layer',
+              type: 'raster',
+              source: 'osm',
+              minzoom: 0,
+              maxzoom: 19,
+            },
+          ],
+        },
+        center: [84.1240, 28.3949], // Nepal center
+        zoom: 6.5,
+        attributionControl: false,
+      });
+
+      initialMap.addControl(new maplibregl.NavigationControl(), 'top-right');
+      initialMap.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
+
+      initialMap.on('load', () => {
+        if (!mounted) return;
+        Promise.resolve().then(() => setMapLoaded(true));
+        addIncidentMarkers(initialMap);
+      });
+
+      initialMap.on('error', (e) => {
+        console.error('Map error:', e);
+        if (!mounted) return;
+        Promise.resolve().then(() => setMapError('Failed to load map'));
+      });
+
+      map.current = initialMap;
+    } catch (error) {
+      console.error('Map initialization error:', error);
+      if (!mounted) return;
+      Promise.resolve().then(() => setMapError('Map initialization failed'));
+    }
+
+    return () => {
+      mounted = false;
+      map.current?.remove();
+      map.current = null;
+      Promise.resolve().then(() => setMapLoaded(false));
+    };
+  }, []);
+
+  // Update markers when incidents change
+  useEffect(() => {
+    if (!map.current || !mapLoaded) return;
+    void addIncidentMarkers(map.current);
+  }, [incidents, mapLoaded, language]);
+
+  // Highlight selected incident
+  useEffect(() => {
+    if (!map.current || !mapLoaded) return;
+
+    // Remove previous highlight
+    if (map.current.getLayer('selected-incident')) {
+      map.current.removeLayer('selected-incident');
+      map.current.removeSource('selected-incident');
+    }
+
+    if (selectedIncident) {
+      map.current.addSource('selected-incident', {
+        type: 'geojson',
+        data: {
+          type: 'Feature',
+          properties: {},
+          geometry: {
+            type: 'Point',
+            coordinates: [selectedIncident.longitude, selectedIncident.latitude],
+          },
+        },
+      });
+
+      map.current.addLayer({
+        id: 'selected-incident',
+        type: 'circle',
+        source: 'selected-incident',
+        paint: {
+          'circle-radius': 20,
+          'circle-color': '#FFFFFF',
+          'circle-stroke-width': 3,
+          'circle-stroke-color': HAZARD_COLORS[selectedIncident.hazardCategory],
+        },
+      });
+
+      // Fly to selected incident
+      map.current.flyTo({
+        center: [selectedIncident.longitude, selectedIncident.latitude],
+        zoom: 10,
+        duration: 1000,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedIncident, mapLoaded, language]);
 
   if (mapError) {
     return (

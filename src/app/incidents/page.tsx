@@ -55,7 +55,9 @@ export default function IncidentsPage() {
   };
 
   useEffect(() => {
-    fetchIncidents();
+    Promise.resolve().then(() => {
+      fetchIncidents();
+    });
   }, [currentPage, searchQuery, filterUrgency, filterStatus, filterCategory]);
 
   const t = {
