@@ -1,1 +1,1 @@
-# JEEVAN - ArthaMantri Project
+# JEEVAN - Nepal Disaster Intelligence and Emergency Response Platform
