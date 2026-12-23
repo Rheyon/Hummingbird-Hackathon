@@ -347,8 +347,4 @@ The application uses file-based JSON storage at `/data/incidents.json`. The depl
 - **No personal credentials**: This repository contains no real API keys, authentication tokens, or private gateway details
 - **Test mode default**: Discord notifications default to test mode (`OPENCLAW_TEST_MODE=true`) to prevent accidental real alerts
 
----
-
-## 📄 License
-
-MIT License — see [LICENSE](LICENSE) for details.
+--
