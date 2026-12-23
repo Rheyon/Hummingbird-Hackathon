@@ -4,8 +4,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-3-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
 [![MapLibre GL](https://img.shields.io/badge/MapLibre-GL-orange?logo=maplibre)](https://maplibre.org/)
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000?logo=vercel)](https://vercel.com/new/clone?repository-url=https://github.com/Rheyon/Hummingbird-Hackathon)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
+
 
 > **Official repository**: https://github.com/Rheyon/Hummingbird-Hackathon  
 > **Built for Nepal. Designed around you.**
