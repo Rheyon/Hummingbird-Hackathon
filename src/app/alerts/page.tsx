@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import { Navbar } from '@/components/layout/Navbar';
 import { AlertsContent } from './AlertsContent';
 
 export const metadata: Metadata = {
@@ -9,11 +8,8 @@ export const metadata: Metadata = {
 
 export default function AlertsPage() {
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
-      <Navbar />
-      <main role="main">
-        <AlertsContent />
-      </main>
-    </div>
+    <main role="main">
+      <AlertsContent />
+    </main>
   );
 }

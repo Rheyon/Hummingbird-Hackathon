@@ -1,539 +1,435 @@
 'use client';
 
-import { clsx } from 'clsx';
-
-const MISSION_VALUES = [
-  {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-        <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-      </svg>
-    ),
-    title: 'Real-Time Intelligence',
-    description: 'AI-powered analysis of multi-source data feeds delivers actionable insights within minutes of incident detection.',
-  },
-  {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="2" y="3" width="20" height="14" rx="2" />
-        <path d="M8 21h8M12 17v4" />
-      </svg>
-    ),
-    title: 'Community-Centric Design',
-    description: 'Built with local stakeholders to ensure alerts, advice, and workflows serve the people who need them most.',
-  },
-  {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    ),
-    title: 'Trusted Data Integrity',
-    description: 'Cryptographically verified sources and transparent AI reasoning maintain chain-of-custody for every alert.',
-  },
-  {
-    icon: (
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-        <circle cx="12" cy="12" r="10" />
-        <path d="M12 6v6l4 2" />
-      </svg>
-    ),
-    title: 'Speed to Action',
-    description: 'From detection to citizen notification in under 5 minutes—because every second counts in disaster response.',
-  },
-] as const;
+import styles from './AboutContent.module.css';
 
 const TEAM_MEMBERS = [
   {
-    name: 'Rajesh Joshi',
-    role: 'Founder & Lead Engineer',
-    bio: 'Full-stack developer with expertise in AI systems, geospatial data, and disaster technology. Previously built early warning systems for Himalayan communities.',
-    avatar: 'RJ',
+    initials: 'IM',
+    name: 'Ishreya Manandhar',
+    role: 'Coder',
+    number: '01 / TEAM',
   },
   {
-    name: 'Priya Sharma',
-    role: 'AI & Data Science Lead',
-    bio: 'ML engineer specializing in NLP for low-resource languages and multimodal hazard classification. Published researcher in disaster informatics.',
-    avatar: 'PS',
+    initials: 'AN',
+    name: 'Aayam Neupane',
+    role: 'Presentation Specialist',
+    number: '02 / TEAM',
   },
   {
-    name: 'Amit Thapa',
-    role: 'Geospatial & Platform Engineer',
-    bio: 'GIS specialist with 8+ years mapping Nepal\'s hazard landscape. Architect of the NepalMap visualization engine and MapTiler integration.',
-    avatar: 'AT',
+    initials: 'AL',
+    name: 'Asal Lamixhane',
+    role: 'Researcher',
+    number: '03 / TEAM',
   },
   {
-    name: 'Sunita Gurung',
-    role: 'Community Operations Lead',
-    bio: 'Humanitarian coordination expert. Led community-based disaster risk reduction programs across 12 districts. Bridges tech and grassroots networks.',
-    avatar: 'SG',
+    initials: 'RJ',
+    name: 'Rheyon Joshi',
+    role: 'ML Engineer',
+    number: '04 / TEAM',
   },
 ] as const;
 
-const PARTNERS = [
-  { name: 'NDRRMA', logo: '🏛️', desc: 'National Disaster Risk Reduction & Management Authority' },
-  { name: 'DHM', logo: '🌤️', desc: 'Department of Hydrology & Meteorology' },
-  { name: 'ICIMOD', logo: '🏔️', desc: 'International Centre for Integrated Mountain Development' },
-  { name: 'OpenStreetMap', logo: '🗺️', desc: 'Community mapping foundation' },
-  { name: 'MapTiler', logo: '🎨', desc: 'Vector tile mapping platform' },
-  { name: 'Supabase', logo: '🗄️', desc: 'PostgreSQL backend platform' },
+const MISSION_CARDS = [
+  {
+    icon: '🌍',
+    title: 'Our Mission',
+    description: 'To make disaster awareness and preparedness more accessible through intelligent technology.',
+  },
+  {
+    icon: '🤖',
+    title: 'Our Approach',
+    description: 'Combining machine learning, research and web technologies to create meaningful solutions.',
+  },
+  {
+    icon: '🇳🇵',
+    title: 'Our Vision',
+    description: 'A more informed and prepared Nepal where communities can face uncertainty with confidence.',
+  },
 ] as const;
 
 export function AboutContent() {
   return (
     <>
-      <section className="about-hero">
-        <div className="hero-content">
-          <p className="hero-eyebrow">KNOW EARLIER. PREPARE BETTER.</p>
-          <h1 className="hero-title">About <span>JEEVAN</span></h1>
-          <p className="hero-tagline">
-            JEEVAN (जीवन) means <strong>"life"</strong> in Nepali. We are Nepal\'s first AI-powered disaster intelligence platform,
-            transforming multi-source hazard data into actionable intelligence for communities, responders, and decision-makers.
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * {
+          font-family: 'Poppins', sans-serif;
+        }
+      `}</style>
+
+      {/* Hero Section - matching original About us.html exactly */}
+      <section className={styles.hero}>
+        <div className={styles.heroContent}>
+          <div className={styles.eyebrow}>GET TO KNOW US</div>
+
+          <h1 className={styles.heroTitle}>
+            A team driven by<br />
+            <span className={styles.heroTitleSpan}>a safer tomorrow.</span>
+          </h1>
+
+          <p className={styles.heroParagraph}>
+            Behind JEEVAN is a team of passionate builders
+            bringing technology, artificial intelligence and
+            research together to make Nepal more disaster-ready.
           </p>
         </div>
-        <div className="hero-stats">
-          <div className="stat">
-            <span className="stat-value">50+</span>
-            <span className="stat-label">Hazard Types Monitored</span>
-          </div>
-          <div className="stat">
-            <span className="stat-value">77</span>
-            <span className="stat-label">Districts Covered</span>
-          </div>
-          <div className="stat">
-            <span className="stat-value">&lt; 5min</span>
-            <span className="stat-label">Detection to Alert</span>
-          </div>
-          <div className="stat">
-            <span className="stat-value">99.2%</span>
-            <span className="stat-label">Uptime SLA</span>
-          </div>
-        </div>
       </section>
 
-      <section className="mission-section">
-        <div className="section-header">
-          <h2 className="section-title">Our <span>Mission</span></h2>
-          <p className="section-subtitle">Every feature we build serves one purpose: giving people the time they need to stay safe.</p>
-        </div>
-        <div className="mission-grid">
-          {MISSION_VALUES.map((value, i) => (
-            <article key={value.title} className="mission-card">
-              <div className="mission-icon">{value.icon}</div>
-              <h3 className="mission-title">{value.title}</h3>
-              <p className="mission-description">{value.description}</p>
-            </article>
+      {/* About Section - matching original About us.html exactly */}
+      <section className={styles.about}>
+        <div className={styles.sectionTag}>WHO WE ARE</div>
+
+        <h2 className={styles.sectionTitle}>
+          More than just <span className={styles.sectionTitleSpan}>technology.</span>
+        </h2>
+
+        <p className={styles.aboutDescription}>
+          JEEVAN is built around one simple belief: being prepared
+          can make all the difference. We aim to use technology and
+          AI to improve disaster awareness, deliver meaningful
+          information and help communities make better decisions
+          before the unexpected happens.
+        </p>
+
+        <div className={styles.missionContainer}>
+          {MISSION_CARDS.map((card) => (
+            <div key={card.title} className={styles.missionCard}>
+              <div className={styles.missionIcon}>{card.icon}</div>
+              <h3 className={styles.missionCardTitle}>{card.title}</h3>
+              <p className={styles.missionCardParagraph}>{card.description}</p>
+            </div>
           ))}
         </div>
       </section>
 
-      <section className="team-section">
-        <div className="section-header">
-          <h2 className="section-title">The <span>Team</span></h2>
-          <p className="section-subtitle">A multidisciplinary group united by a shared commitment to protecting lives in the Himalayas.</p>
-        </div>
-        <div className="team-grid">
+      {/* Team Section - matching original About us.html exactly */}
+      <section className={styles.team}>
+        <div className={styles.sectionTag}>THE PEOPLE BEHIND JEEVAN</div>
+
+        <h2 className={styles.sectionTitle}>
+          Meet the <span className={styles.sectionTitleSpan}>Team</span>
+        </h2>
+
+        <p className={styles.teamSubtitle}>
+          Four builders. Different skills. One mission.
+        </p>
+
+        <div className={styles.teamGrid}>
           {TEAM_MEMBERS.map((member) => (
-            <article key={member.name} className="team-card">
-              <div className="team-avatar">{member.avatar}</div>
-              <h3 className="team-name">{member.name}</h3>
-              <p className="team-role">{member.role}</p>
-              <p className="team-bio">{member.bio}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+            <div key={member.name} className={styles.memberCard}>
+              <div className={styles.memberImage}>
+                <div className={styles.initials}>{member.initials}</div>
+              </div>
 
-      <section className="partners-section">
-        <div className="section-header">
-          <h2 className="section-title">Trusted by <span>Partners</span></h2>
-          <p className="section-subtitle">We collaborate with government agencies, research institutes, and open-source communities.</p>
-        </div>
-        <div className="partners-grid">
-          {PARTNERS.map((partner) => (
-            <div key={partner.name} className="partner-card">
-              <span className="partner-logo" aria-hidden="true">{partner.logo}</span>
-              <div className="partner-info">
-                <span className="partner-name">{partner.name}</span>
-                <span className="partner-desc">{partner.desc}</span>
+              <div className={styles.memberInfo}>
+                <h3 className={styles.memberInfoTitle}>{member.name}</h3>
+                <p className={styles.memberInfoRole}>{member.role}</p>
+                <div className={styles.memberNumber}>{member.number}</div>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="tech-section">
-        <div className="section-header">
-          <h2 className="section-title">Built on <span>Open Standards</span></h2>
-          <p className="section-subtitle">Transparency and interoperability are core to our architecture.</p>
-        </div>
-        <div className="tech-grid">
-          <div className="tech-item">
-            <h3>CAP & EDXL</h3>
-            <p>Common Alerting Protocol & Emergency Data Exchange Language for interoperable alerts.</p>
-          </div>
-          <div className="tech-item">
-            <h3>OGC Standards</h3>
-            <p>WMS, WMTS, WFS, and GeoJSON for geospatial data sharing and visualization.</p>
-          </div>
-          <div className="tech-item">
-            <h3>Open Data</h3>
-            <p>All hazard data published under open licenses. API access for researchers and developers.</p>
-          </div>
-          <div className="tech-item">
-            <h3>Multilingual</h3>
-            <p>Full English and Nepali support. Designed for localization to other regional languages.</p>
-          </div>
-        </div>
+      {/* Closing Section - matching original About us.html exactly */}
+      <section className={styles.closing}>
+        <h2 className={styles.closingTitle}>
+          Building a <span className={styles.sectionTitleSpan}>safer Nepal.</span>
+        </h2>
+
+        <p className={styles.closingParagraph}>
+          Every line of code, every idea and every discovery
+          brings us one step closer to a world where preparation
+          comes before uncertainty.
+        </p>
       </section>
 
-      <section className="cta-section">
-        <div className="cta-content">
-          <h2>Ready to Build Resilience Together?</h2>
-          <p>Whether you\'re a government agency, NGO, researcher, or community leader—let\'s explore how JEEVAN can support your mission.</p>
-          <div className="cta-actions">
-            <a href="/alerts" className="btn btn-primary">View Live Alerts</a>
-            <a href="/map" className="btn btn-secondary">Explore the Map</a>
-          </div>
-        </div>
-      </section>
+      <footer className={styles.footer}>
+        © 2026 JEEVAN | Built for Nepal. Designed around you.
+      </footer>
 
       <style jsx>{`
-        .about-hero {
+        .hero {
+          min-height: 410px;
           position: relative;
-          padding: 80px 20px;
-          background: linear-gradient(135deg, #0f1a2e 0%, #1a2a4a 100%);
-          color: white;
+          display: flex;
+          align-items: center;
+          padding: 70px 7%;
           overflow: hidden;
+          background:
+            linear-gradient(90deg,
+            rgba(10, 28, 51, 0.94),
+            rgba(13, 40, 68, 0.72),
+            rgba(13, 40, 68, 0.35)),
+            url("https://images.unsplash.com/photo-1472396961693-142e6e269027")
+            center 48% / cover no-repeat;
         }
-        .about-hero::before {
-          content: '';
-          position: absolute;
-          top: 0;
-          left: 0;
-          right: 0;
-          bottom: 0;
-          background-image: url('/hero_bg.jpg');
-          background-size: cover;
-          background-position: center;
-          opacity: 0.15;
-          z-index: 0;
-        }
-        .hero-content {
+
+        .heroContent {
           position: relative;
-          z-index: 1;
-          max-width: 800px;
-          margin: 0 auto 60px;
-          text-align: center;
+          z-index: 2;
+          max-width: 750px;
+          color: white;
         }
-        .hero-eyebrow {
-          color: #c29a29;
-          font-size: 12px;
+
+        .eyebrow {
+          color: #ffd45a;
+          font-size: 13px;
           font-weight: 600;
-          letter-spacing: 3px;
-          margin-bottom: 16px;
-          text-transform: uppercase;
+          letter-spacing: 2px;
+          margin-bottom: 20px;
         }
-        .hero-title {
-          font-size: clamp(36px, 5vw, 56px);
-          font-weight: 700;
-          line-height: 1.15;
+
+        .heroTitle {
+          font-size: clamp(38px, 5vw, 65px);
+          line-height: 1.2;
           margin-bottom: 20px;
           font-family: 'Oswald', sans-serif;
         }
-        .hero-title span {
+
+        .heroTitleSpan {
+          color: #ffd45a;
+        }
+
+        .heroParagraph {
+          font-size: 15px;
+          line-height: 1.9;
+          color: #e0e7f0;
+          max-width: 650px;
+        }
+
+        .about {
+          padding: 85px 8%;
+          text-align: center;
+          background: #f8fafc;
+        }
+
+        .sectionTag {
+          color: #c29a29;
+          font-weight: 600;
+          font-size: 12px;
+          letter-spacing: 3px;
+          margin-bottom: 14px;
+          text-transform: uppercase;
+        }
+
+        .sectionTitle {
+          font-size: 38px;
+          color: #102b50;
+          margin-bottom: 20px;
+          font-family: 'Oswald', sans-serif;
+          font-weight: 700;
+        }
+
+        .sectionTitleSpan {
           color: #c29a29;
         }
-        .hero-tagline {
-          font-size: clamp(16px, 2vw, 18px);
-          line-height: 1.7;
-          color: #b8c5d6;
-          max-width: 680px;
-          margin: 0 auto;
+
+        .aboutDescription {
+          max-width: 780px;
+          margin: 0 auto 0;
+          color: #64748b;
+          font-size: 15px;
+          line-height: 2;
         }
-        .hero-stats {
-          position: relative;
-          z-index: 1;
+
+        .missionContainer {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 25px;
+          margin-top: 55px;
+          text-align: left;
+        }
+
+        .missionCard {
+          background: white;
+          padding: 35px 25px;
+          border-radius: 14px;
+          border: 1px solid #e8edf3;
+          transition: all 0.35s ease;
+        }
+
+        .missionCard:hover {
+          transform: translateY(-8px);
+          box-shadow: 0 15px 35px rgba(16, 43, 80, 0.1);
+          border-color: #ffd45a;
+        }
+
+        .missionIcon {
+          width: 52px;
+          height: 52px;
+          background: #fff5d5;
+          border-radius: 12px;
+          display: grid;
+          place-items: center;
+          font-size: 25px;
+          margin-bottom: 20px;
+        }
+
+        .missionCardTitle {
+          font-size: 18px;
+          color: #102b50;
+          margin-bottom: 12px;
+          font-weight: 600;
+        }
+
+        .missionCardParagraph {
+          font-size: 13px;
+          color: #718096;
+          line-height: 1.8;
+        }
+
+        .team {
+          padding: 90px 7%;
+          background: #eef3f8;
+          text-align: center;
+        }
+
+        .teamSubtitle {
+          color: #718096;
+          font-size: 14px;
+          margin-bottom: 55px;
+        }
+
+        .teamGrid {
           display: grid;
           grid-template-columns: repeat(4, 1fr);
           gap: 24px;
-          max-width: 900px;
-          margin: 0 auto;
-          padding-top: 40px;
-          border-top: 1px solid rgba(194, 154, 41, 0.3);
-        }
-        .stat {
-          text-align: center;
-        }
-        .stat-value {
-          display: block;
-          font-size: clamp(28px, 4vw, 40px);
-          font-weight: 700;
-          color: #c29a29;
-          font-family: 'Oswald', sans-serif;
-          line-height: 1.2;
-        }
-        .stat-label {
-          display: block;
-          font-size: 13px;
-          color: #8b9dc3;
-          font-weight: 500;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          margin-top: 6px;
-        }
-        .mission-section,
-        .team-section,
-        .partners-section,
-        .tech-section {
-          padding: 80px 20px;
-          max-width: 1200px;
+          max-width: 1250px;
           margin: 0 auto;
         }
-        .section-header {
-          text-align: center;
-          margin-bottom: 56px;
-        }
-        .section-title {
-          font-size: clamp(28px, 4vw, 40px);
-          font-weight: 700;
-          color: #102b50;
-          margin-bottom: 12px;
-          font-family: 'Oswald', sans-serif;
-        }
-        .section-title span {
-          color: #c29a29;
-        }
-        .section-subtitle {
-          font-size: 16px;
-          color: #64748b;
-          max-width: 600px;
-          margin: 0 auto;
-          line-height: 1.6;
-        }
-        .mission-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-          gap: 24px;
-        }
-        .mission-card {
+
+        .memberCard {
           background: white;
-          border: 1px solid #e4eaf1;
-          border-radius: 16px;
-          padding: 32px;
-          transition: all 0.3s ease;
+          border-radius: 14px;
+          overflow: hidden;
+          border: 1px solid #e2e9f1;
+          transition: all 0.4s ease;
         }
-        .mission-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 20px 40px rgba(16, 43, 80, 0.1);
-          border-color: #c29a29;
+
+        .memberCard:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 18px 40px rgba(16, 43, 80, 0.13);
         }
-        .mission-icon {
-          display: inline-flex;
-          align-items: center;
+
+        .memberImage {
+          height: 220px;
+          background: linear-gradient(145deg, #102b50, #1c4774);
+          display: flex;
           justify-content: center;
-          width: 56px;
-          height: 56px;
-          background: #eef3f8;
-          border-radius: 12px;
-          color: #102b50;
-          margin-bottom: 20px;
+          align-items: center;
+          position: relative;
+          overflow: hidden;
         }
-        .mission-title {
-          font-size: 18px;
-          font-weight: 600;
-          color: #102b50;
-          margin-bottom: 12px;
-        }
-        .mission-description {
-          font-size: 14px;
-          color: #64748b;
-          line-height: 1.7;
-        }
-        .team-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-          gap: 24px;
-        }
-        .team-card {
-          background: white;
-          border: 1px solid #e4eaf1;
-          border-radius: 16px;
-          padding: 32px;
-          text-align: center;
-          transition: all 0.3s ease;
-        }
-        .team-card:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 20px 40px rgba(16, 43, 80, 0.1);
-          border-color: #c29a29;
-        }
-        .team-avatar {
-          width: 80px;
-          height: 80px;
+
+        .memberImage::before {
+          content: "";
+          position: absolute;
+          width: 180px;
+          height: 180px;
+          border: 1px solid rgba(255, 255, 255, 0.12);
           border-radius: 50%;
-          background: linear-gradient(135deg, #102b50 0%, #c29a29 100%);
-          color: white;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          font-size: 24px;
+        }
+
+        .memberImage::after {
+          content: "";
+          position: absolute;
+          width: 230px;
+          height: 230px;
+          border: 1px solid rgba(255, 255, 255, 0.09);
+          border-radius: 50%;
+        }
+
+        .initials {
+          font-size: 65px;
           font-weight: 700;
-          margin: 0 auto 16px;
+          color: #ffd45a;
+          position: relative;
+          z-index: 2;
+          letter-spacing: 3px;
         }
-        .team-name {
-          font-size: 18px;
-          font-weight: 600;
+
+        .memberInfo {
+          padding: 25px 12px 30px;
+        }
+
+        .memberInfoTitle {
+          font-size: 17px;
           color: #102b50;
-          margin-bottom: 4px;
+          margin-bottom: 8px;
+          font-weight: 600;
         }
-        .team-role {
+
+        .memberInfoRole {
+          color: #b08b27;
           font-size: 13px;
-          color: #c29a29;
           font-weight: 500;
-          text-transform: uppercase;
-          letter-spacing: 0.5px;
-          margin-bottom: 12px;
         }
-        .team-bio {
-          font-size: 14px;
-          color: #64748b;
-          line-height: 1.6;
-        }
-        .partners-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-          gap: 16px;
-        }
-        .partner-card {
-          display: flex;
-          align-items: center;
-          gap: 16px;
-          padding: 20px 24px;
-          background: white;
-          border: 1px solid #e4eaf1;
-          border-radius: 12px;
-          transition: all 0.2s ease;
-        }
-        .partner-card:hover {
-          border-color: #c29a29;
-          box-shadow: 0 8px 24px rgba(16, 43, 80, 0.08);
-        }
-        .partner-logo {
-          font-size: 28px;
-        }
-        .partner-info {
-          display: flex;
-          flex-direction: column;
-        }
-        .partner-name {
-          font-size: 14px;
-          font-weight: 600;
-          color: #102b50;
-        }
-        .partner-desc {
-          font-size: 12px;
+
+        .memberNumber {
+          font-size: 11px;
           color: #9aa8b7;
+          margin-top: 15px;
+          letter-spacing: 2px;
         }
-        .tech-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-          gap: 24px;
-        }
-        .tech-item {
-          background: white;
-          border: 1px solid #e4eaf1;
-          border-radius: 16px;
-          padding: 28px;
-        }
-        .tech-item h3 {
-          font-size: 16px;
-          font-weight: 600;
-          color: #102b50;
-          margin-bottom: 10px;
-        }
-        .tech-item p {
-          font-size: 14px;
-          color: #64748b;
-          line-height: 1.6;
-        }
-        .cta-section {
-          padding: 80px 20px;
-          background: linear-gradient(135deg, #0f1a2e 0%, #1a2a4a 100%);
-          color: white;
+
+        .closing {
+          background: #102b50;
+          padding: 65px 8%;
           text-align: center;
+          color: white;
         }
-        .cta-content {
-          max-width: 640px;
+
+        .closingTitle {
+          font-size: 32px;
+          margin-bottom: 15px;
+          font-family: 'Oswald', sans-serif;
+          font-weight: 700;
+        }
+
+        .closingParagraph {
+          color: #cbd5e1;
+          font-size: 14px;
+          line-height: 1.8;
+          max-width: 650px;
           margin: 0 auto;
         }
-        .cta-content h2 {
-          font-size: clamp(28px, 4vw, 36px);
-          font-weight: 700;
-          margin-bottom: 16px;
-          font-family: 'Oswald', sans-serif;
+
+        .footer {
+          background: #0b203b;
+          padding: 25px;
+          text-align: center;
+          color: #9eafc4;
+          font-size: 12px;
         }
-        .cta-content p {
-          font-size: 16px;
-          color: #b8c5d6;
-          margin-bottom: 28px;
-          line-height: 1.6;
-        }
-        .cta-actions {
-          display: flex;
-          gap: 16px;
-          justify-content: center;
-          flex-wrap: wrap;
-        }
-        .btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          padding: 14px 28px;
-          font-size: 14px;
-          font-weight: 600;
-          border-radius: 10px;
-          text-decoration: none;
-          transition: all 0.2s ease;
-        }
-        .btn-primary {
-          background: #c29a29;
-          color: #102b50;
-        }
-        .btn-primary:hover {
-          background: #d4ac3a;
-          transform: translateY(-2px);
-          box-shadow: 0 8px 24px rgba(194, 154, 41, 0.4);
-        }
-        .btn-secondary {
-          background: transparent;
-          color: white;
-          border: 2px solid rgba(194, 154, 41, 0.5);
-        }
-        .btn-secondary:hover {
-          background: rgba(194, 154, 41, 0.1);
-          border-color: #c29a29;
-        }
-        @media (max-width: 768px) {
-          .hero-stats {
+
+        @media (max-width: 900px) {
+          .teamGrid {
             grid-template-columns: repeat(2, 1fr);
-            gap: 16px;
           }
-          .about-hero,
-          .mission-section,
-          .team-section,
-          .partners-section,
-          .tech-section {
-            padding: 60px 16px;
+
+          .missionContainer {
+            grid-template-columns: 1fr;
           }
         }
-        @media (max-width: 480px) {
-          .hero-stats {
-            grid-template-columns: 1fr 1fr;
+
+        @media (max-width: 600px) {
+          .hero {
+            min-height: 370px;
+            padding: 55px 7%;
           }
-          .team-grid {
+
+          .sectionTitle {
+            font-size: 29px;
+          }
+
+          .teamGrid {
             grid-template-columns: 1fr;
+            max-width: 340px;
+          }
+
+          .memberImage {
+            height: 200px;
           }
         }
       `}</style>

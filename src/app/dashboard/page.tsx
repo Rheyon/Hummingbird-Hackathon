@@ -51,7 +51,7 @@ export default function DashboardPage() {
   const fetchData = async (signal: AbortSignal) => {
     try {
       const [statsRes, incidentsRes] = await Promise.all([
-        fetch('/api/incidents?stats=true', { signal }),
+        fetch('/api/incidents?action=stats', { signal }),
         fetch('/api/incidents', { signal }),
       ]);
 

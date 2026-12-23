@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { Incident, HazardCategory } from '@/types';
-import { clsx } from 'clsx';
+import styles from './AlertsContent.module.css';
 
 const HAZARD_COLORS: Record<HazardCategory, string> = {
   EARTHQUAKE: '#8B4513',
@@ -110,98 +110,215 @@ export function AlertsContent() {
 
   const categories = Array.from(new Set(incidents.map((i) => i.hazardCategory))).sort();
 
-  if (loading) {
-    return (
-      <section className="head">
-        <div className="head-content">
-          <p className="head-eyebrow">KNOW EARLIER. PREPARE BETTER.</p>
-          <h1 className="head-main">Alerts Center</h1>
-          <p className="head-subtitle">Loading alerts...</p>
-        </div>
-      </section>
-    );
-  }
-
   return (
-    <>
-      <section className="head">
-        <div className="head-content">
-          <p className="head-eyebrow">KNOW EARLIER. PREPARE BETTER.</p>
-          <h1 className="head-main">Alerts Center</h1>
-          <p className="head-subtitle">A clear view of advisories, so you can take the right next step.</p>
+    <div className={styles.baseStyles}>
+      {/* Global styles matching original alert_page.html and style.css */}
+      <style jsx global>{`
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Poppins', sans-serif;
+        }
+        body {
+          background: #f8fafc;
+          color: #142b49;
+        }
+        .navbar {
+          height: 85px;
+          background: white;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 0 5%;
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+          box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+        .logo-link {
+          background: #102b50;
+          color: white;
+          padding: 8px 22px;
+          border-radius: 10px;
+          font-size: 27px;
+          font-weight: 800;
+          letter-spacing: 4px;
+          text-decoration: none;
+        }
+        .nav-links {
+          display: flex;
+          gap: 38px;
+        }
+        .nav-links a {
+          text-decoration: none;
+          color: #26364a;
+          font-size: 14px;
+          transition: 0.3s;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+          color: #d7a928;
+        }
+        .nav-links a.active {
+          border-bottom: 2px solid #ffd45a;
+          padding-bottom: 8px;
+        }
+        .nav-actions {
+          display: flex;
+          gap: 16px;
+          align-items: center;
+        }
+        .btn-primary {
+          background: #ffd45a;
+          color: #142b49;
+          padding: 12px 20px;
+          border-radius: 7px;
+          text-decoration: none;
+          font-size: 13px;
+          font-weight: 500;
+        }
+        .nav-actions a:not(.btn-primary) {
+          text-decoration: none;
+          color: #26364a;
+          font-size: 14px;
+          font-weight: 500;
+        }
+        .nav-actions a:not(.btn-primary):hover {
+          color: #d7a928;
+        }
+        @media(max-width: 900px) {
+          .navbar {
+            height: auto;
+            padding: 18px 5%;
+            flex-wrap: wrap;
+            gap: 18px;
+          }
+          .nav-links {
+            order: 3;
+            width: 100%;
+            justify-content: center;
+            gap: 17px;
+            flex-wrap: wrap;
+          }
+          .nav-links a {
+            font-size: 12px;
+          }
+          .nav-actions {
+            gap: 12px;
+          }
+          .btn-primary {
+            font-size: 11px;
+            padding: 9px 12px;
+          }
+        }
+      `}</style>
+
+      {/* Navbar matching original alert_page.html exactly */}
+      <header className="navbar">
+        <div className="logo">
+          <a href="/" className="logo-link">JEEVAN</a>
         </div>
+
+        <nav className="nav-links">
+          <a href="/">Home</a>
+          <a>How it works</a>
+          <a href="/about">About us</a>
+          <a href="/faq">FAQ</a>
+        </nav>
+
+        <div className="nav-actions">
+          <a className="btn-primary" href="/alerts">View Alerts</a>
+          <a href="/map">View Map</a>
+        </div>
+      </header>
+
+      {/* Hero section matching original alert_page.html exactly */}
+      <section className={styles.head}>
+        <p className={styles.headEyebrow}>KNOW EARLIER. PREPARE BETTER.</p>
+        <p className={styles.headMain}>Alerts Center</p>
+        <p className={styles.headSubtitle}>A clear view of advisories, so you can take the right next step.</p>
       </section>
 
-      <section className="alerts-filters">
-        <div className="filters-container">
-          <div className="search-box">
-            <input
-              type="search"
-              placeholder="Search alerts by title, location, or description..."
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              className="search-input"
-              aria-label="Search alerts"
-            />
-          </div>
-          <div className="category-filters" role="group" aria-label="Filter by hazard category">
-            <button
-              className={clsx('filter-btn', filter === 'all' && 'active')}
-              onClick={() => setFilter('all')}
-            >
-              All Hazards
-            </button>
-            {categories.map((cat) => (
+      {/* Filters and search - JEEVAN backend functionality */}
+      {!loading && (
+        <section className={styles.alertsFilters}>
+          <div className={styles.filtersContainer}>
+            <div className={styles.searchBox}>
+              <input
+                type="search"
+                placeholder="Search alerts by title, location, or description..."
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                className={styles.searchInput}
+                aria-label="Search alerts"
+              />
+            </div>
+            <div className={styles.categoryFilters} role="group" aria-label="Filter by hazard category">
               <button
-                key={cat}
-                className={clsx('filter-btn', filter === cat && 'active')}
-                onClick={() => setFilter(cat)}
-                style={{ borderLeftColor: HAZARD_COLORS[cat] }}
+                className={`${styles.filterBtn} ${filter === 'all' ? styles.active : ''}`}
+                onClick={() => setFilter('all')}
               >
-                {getHazardIcon(cat)} {cat.replace(/_/g, ' ')}
+                All Hazards
               </button>
-            ))}
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  className={`${styles.filterBtn} ${filter === cat ? styles.active : ''}`}
+                  onClick={() => setFilter(cat)}
+                  style={{ borderLeftColor: HAZARD_COLORS[cat] }}
+                >
+                  {getHazardIcon(cat)} {cat.replace(/_/g, ' ')}
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="alerts-list" aria-label="Disaster alerts">
-        {filteredIncidents.length === 0 ? (
-          <div className="no-alerts">
-            <p className="no-alerts-text">
+      {/* Incident list with JEEVAN backend functionality */}
+      <section className={styles.alertsList} aria-label="Disaster alerts">
+        {loading ? (
+          <div className={styles.loadingState}>
+            Loading alerts...
+          </div>
+        ) : filteredIncidents.length === 0 ? (
+          <div className={styles.noAlerts}>
+            <p className={styles.noAlertsText}>
               {search || filter !== 'all'
                 ? 'No alerts match your current filters.'
                 : 'No alerts at this time. Check back later.'}
             </p>
           </div>
         ) : (
-          <div className="alerts-grid">
+          <div className={styles.alertsGrid}>
             {filteredIncidents.map((incident) => (
               <article
                 key={incident.id}
-                className="alert-card"
+                className={styles.alertCard}
                 style={{ borderLeftColor: HAZARD_COLORS[incident.hazardCategory] }}
               >
-                <div className="alert-header">
-                  <div className="alert-icon" style={{ backgroundColor: HAZARD_COLORS[incident.hazardCategory] }}>
+                <div className={styles.alertHeader}>
+                  <div className={styles.alertIcon} style={{ backgroundColor: HAZARD_COLORS[incident.hazardCategory] }}>
                     {getHazardIcon(incident.hazardCategory)}
                   </div>
-                  <div className="alert-meta">
-                    <h3 className="alert-title">{incident.title}</h3>
-                    <div className="alert-badges">
+                  <div className={styles.alertMeta}>
+                    <h3 className={styles.alertTitle}>{incident.title}</h3>
+                    <div className={styles.alertBadges}>
                       <span
-                        className="urgency-badge"
+                        className={styles.urgencyBadge}
                         style={{ backgroundColor: URGENCY_COLORS[incident.urgency] || '#6B7280' }}
                       >
                         {incident.urgency}
                       </span>
-                      <span className="status-badge">{incident.status}</span>
+                      <span className={styles.statusBadge}>{incident.status}</span>
                     </div>
                   </div>
                 </div>
-                <p className="alert-description">{incident.description}</p>
-                <div className="alert-footer">
-                  <div className="alert-location">
+                <p className={styles.alertDescription}>{incident.description}</p>
+                <div className={styles.alertFooter}>
+                  <div className={styles.alertLocation}>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
                       <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
                       <circle cx="12" cy="10" r="3" />
@@ -210,7 +327,7 @@ export function AlertsContent() {
                       {incident.district}{incident.province && `, ${incident.province}`}
                     </span>
                   </div>
-                  <time className="alert-time" dateTime={incident.reportedAt}>
+                  <time className={styles.alertTime} dateTime={incident.reportedAt}>
                     {formatDate(incident.reportedAt)}
                   </time>
                 </div>
@@ -221,127 +338,127 @@ export function AlertsContent() {
       </section>
 
       <style jsx>{`
+        .baseStyles {
+          min-height: 100vh;
+        }
         .head {
-          padding: 60px 20px 30px;
+          background: #0b203b;
+          padding: 80px 7% 70px;
           text-align: center;
-          background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+          color: white;
         }
-        .head-eyebrow {
-          color: #c29a29;
-          font-size: 12px;
+        .headEyebrow {
+          color: #ffd45a;
+          font-size: 13px;
           font-weight: 600;
-          letter-spacing: 3px;
+          letter-spacing: 2px;
           margin-bottom: 12px;
+          text-transform: uppercase;
         }
-        .head-main {
-          font-size: 42px;
-          color: #102b50;
-          margin-bottom: 12px;
+        .headMain {
+          font-size: clamp(38px, 5vw, 65px);
+          font-weight: 700;
           font-family: 'Oswald', sans-serif;
+          margin-bottom: 16px;
         }
-        .head-main span {
-          color: #c29a29;
+        .headSubtitle {
+          font-size: 16px;
+          line-height: 1.7;
+          color: #b8c5d6;
+          max-width: 650px;
+          margin: 0 auto;
         }
-        .head-subtitle {
-          font-size: 14px;
-          color: #718096;
-          font-weight: 400;
+        .alertsFilters {
+          padding: 40px 7% 0;
         }
-        .alerts-filters {
-          padding: 0 20px 30px;
-        }
-        .filters-container {
-          max-width: 1200px;
+        .filtersContainer {
+          max-width: 1250px;
           margin: 0 auto;
           display: flex;
-          flex-direction: column;
-          gap: 20px;
-        }
-        .search-box {
-          width: 100%;
-        }
-        .search-input {
-          width: 100%;
-          padding: 14px 20px;
-          font-size: 15px;
-          border: 1px solid #e4eaf1;
-          border-radius: 9px;
-          background: white;
-          color: #102b50;
-          font-family: inherit;
-        }
-        .search-input:focus {
-          outline: none;
-          border-color: #e3c35e;
-          box-shadow: 0 0 0 3px rgba(227, 195, 94, 0.2);
-        }
-        .category-filters {
-          display: flex;
+          gap: 24px;
           flex-wrap: wrap;
-          gap: 10px;
+          align-items: center;
         }
-        .filter-btn {
-          padding: 10px 18px;
-          font-size: 13px;
+        .searchBox {
+          flex: 1;
+          min-width: 280px;
+        }
+        .searchInput {
+          width: 100%;
+          padding: 14px 18px;
+          font-size: 14px;
+          border: 1px solid #e4eaf1;
+          border-radius: 10px;
+          background: white;
+          color: #142b49;
+          outline: none;
+          transition: all 0.2s ease;
+        }
+        .searchInput:focus {
+          border-color: #c29a29;
+          box-shadow: 0 0 0 3px rgba(194, 154, 41, 0.15);
+        }
+        .searchInput::placeholder {
+          color: #9aa8b7;
+        }
+        .categoryFilters {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+        }
+        .filterBtn {
+          padding: 10px 16px;
+          font-size: 12px;
           font-weight: 500;
           color: #26364a;
           background: white;
           border: 1px solid #e4eaf1;
           border-left-width: 3px;
-          border-radius: 6px;
+          border-radius: 8px;
           cursor: pointer;
-          transition: all 0.2s;
           display: flex;
           align-items: center;
-          gap: 8px;
+          gap: 6px;
+          transition: all 0.2s ease;
         }
-        .filter-btn:hover {
-          border-color: #e3c35e;
-          color: #102b50;
-        }
-        .filter-btn.active {
+        .filterBtn:hover {
           border-color: #c29a29;
-          background: #fffbf0;
-          color: #102b50;
+          color: #142b49;
         }
-        .alerts-list {
-          padding: 0 20px 60px;
+        .filterBtn.active {
+          background: #fffaf0;
+          border-color: #ffd45a;
+          color: #b08b27;
         }
-        .alerts-grid {
-          max-width: 1200px;
+        .alertsList {
+          padding: 40px 7% 80px;
+        }
+        .alertsGrid {
+          max-width: 1250px;
           margin: 0 auto;
-          display: grid;
-          grid-template-columns: 1fr;
+          display: flex;
+          flex-direction: column;
           gap: 16px;
         }
-        @media (min-width: 768px) {
-          .alerts-grid {
-            grid-template-columns: repeat(2, 1fr);
-          }
-        }
-        @media (min-width: 1024px) {
-          .alerts-grid {
-            grid-template-columns: repeat(3, 1fr);
-          }
-        }
-        .alert-card {
+        .alertCard {
           background: white;
+          border-radius: 12px;
+          padding: 20px 24px;
           border: 1px solid #e4eaf1;
           border-left-width: 4px;
-          border-radius: 12px;
-          padding: 20px;
-          transition: all 0.2s;
+          transition: all 0.2s ease;
         }
-        .alert-card:hover {
+        .alertCard:hover {
           box-shadow: 0 8px 24px rgba(16, 43, 80, 0.08);
-          border-color: #e3c35e;
+          border-color: #c29a29;
         }
-        .alert-header {
+        .alertHeader {
           display: flex;
-          gap: 14px;
+          align-items: flex-start;
+          gap: 16px;
           margin-bottom: 12px;
         }
-        .alert-icon {
+        .alertIcon {
           width: 44px;
           height: 44px;
           border-radius: 10px;
@@ -351,74 +468,105 @@ export function AlertsContent() {
           font-size: 20px;
           flex-shrink: 0;
         }
-        .alert-meta {
+        .alertMeta {
           flex: 1;
           min-width: 0;
         }
-        .alert-title {
+        .alertTitle {
           font-size: 16px;
           font-weight: 600;
           color: #102b50;
           margin-bottom: 8px;
           line-height: 1.4;
         }
-        .alert-badges {
+        .alertBadges {
           display: flex;
           gap: 8px;
           flex-wrap: wrap;
         }
-        .urgency-badge,
-        .status-badge {
+        .urgencyBadge {
           padding: 4px 10px;
-          font-size: 11px;
-          font-weight: 600;
+          font-size: 10px;
+          font-weight: 700;
+          color: white;
           border-radius: 4px;
           text-transform: uppercase;
           letter-spacing: 0.5px;
         }
-        .urgency-badge {
-          color: white;
+        .statusBadge {
+          padding: 4px 10px;
+          font-size: 10px;
+          font-weight: 600;
+          color: #64748b;
+          background: #f1f5f9;
+          border-radius: 4px;
+          text-transform: capitalize;
         }
-        .status-badge {
-          background: #eef3f8;
-          color: #3d2b1f;
-        }
-        .alert-description {
+        .alertDescription {
           font-size: 14px;
-          color: #4b5563;
-          line-height: 1.6;
+          color: #475569;
+          line-height: 1.7;
           margin-bottom: 16px;
         }
-        .alert-footer {
+        .alertFooter {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          padding-top: 12px;
-          border-top: 1px solid #f1f3f5;
+          flex-wrap: wrap;
+          gap: 12px;
+          padding-top: 16px;
+          border-top: 1px solid #f1f5f9;
         }
-        .alert-location {
+        .alertLocation {
           display: flex;
           align-items: center;
           gap: 6px;
           font-size: 13px;
           color: #64748b;
         }
-        .alert-time {
+        .alertLocation svg {
+          color: #c29a29;
+          flex-shrink: 0;
+        }
+        .alertTime {
           font-size: 12px;
           color: #9aa8b7;
           white-space: nowrap;
         }
-        .no-alerts {
-          max-width: 1200px;
-          margin: 60px auto;
+        .loadingState,
+        .noAlerts {
           text-align: center;
-          padding: 40px 20px;
-        }
-        .no-alerts-text {
-          font-size: 16px;
+          padding: 60px 20px;
           color: #718096;
+          font-size: 16px;
+        }
+        .noAlertsText {
+          max-width: 400px;
+          margin: 0 auto;
+        }
+        @media (max-width: 768px) {
+          .head {
+            padding: 60px 5% 50px;
+          }
+          .filtersContainer {
+            flex-direction: column;
+            align-items: stretch;
+          }
+          .searchBox {
+            min-width: 0;
+          }
+          .categoryFilters {
+            justify-content: flex-start;
+          }
+          .alertCard {
+            padding: 16px;
+          }
+          .alertFooter {
+            flex-direction: column;
+            align-items: flex-start;
+          }
         }
       `}</style>
-    </>
+    </div>
   );
 }

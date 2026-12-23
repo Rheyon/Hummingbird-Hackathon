@@ -1,12 +1,13 @@
 import { Navbar } from '@/components/layout/Navbar';
+import '@/app/globals.css';
 
 export const metadata = {
-  title: 'JEEVAN - Nepal Disaster Intelligence & Emergency Response Platform',
+  title: 'JEEVAN',
   description: 'Real-time disaster monitoring, incident reporting, and emergency response coordination for Nepal',
   keywords: ['Nepal', 'disaster', 'emergency', 'response', 'incident', 'BIPAD', 'hazard', 'map'],
   authors: [{ name: 'JEEVAN Team' }],
   openGraph: {
-    title: 'JEEVAN - Nepal Disaster Intelligence & Emergency Response Platform',
+    title: 'JEEVAN',
     description: 'Real-time disaster monitoring, incident reporting, and emergency response coordination for Nepal',
     type: 'website',
   },
@@ -23,10 +24,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className="h-full">
-      <body className="h-full bg-slate-950 text-slate-100 antialiased font-sans">
+    <html lang="en">
+      <body>
         <Navbar />
-        <main id="main-content" className="min-h-[calc(100vh-80px)]">
+        <main id="main-content">
           {children}
         </main>
       </body>

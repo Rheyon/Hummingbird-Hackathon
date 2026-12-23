@@ -1,8 +1,19 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+/* Original hackathon light theme colors - exact match from static/style.css */
+:root {
+  --color-bg: #f8fafc;
+  --color-text: #142b49;
+  --color-navy: #102b50;
+  --color-gold: #c29a29;
+  --color-gold-light: #ffd45a;
+  --color-dark-navy: #0b203b;
+  --color-light-bg: #eef3f8;
+  --color-white: #ffffff;
+  --color-border: #e4eaf1;
+  --color-text-muted: #718096;
+  --color-text-secondary: #475569;
+  --color-text-dark: #102b50;
+  --color-alert-bg: #fff8e7;
+}
 
 /* Custom font faces from hackathon design */
 @font-face {
@@ -29,55 +40,23 @@
   font-display: swap;
 }
 
-@layer base {
-  :root {
-    --background: 222 47% 4%;
-    --foreground: 210 40% 98%;
-    --card: 222 47% 7%;
-    --card-foreground: 210 40% 98%;
-    --popover: 222 47% 7%;
-    --popover-foreground: 210 40% 98%;
-    --primary: 199 89% 48%;
-    --primary-foreground: 222 47% 4%;
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
-    --accent: 199 89% 48%;
-    --accent-foreground: 222 47% 4%;
-    --destructive: 0 84% 60%;
-    --destructive-foreground: 210 40% 98%;
-    --warning: 45 93% 58%;
-    --warning-foreground: 222 47% 4%;
-    --success: 142 76% 36%;
-    --success-foreground: 210 40% 98%;
-    --border: 217 33% 20%;
-    --input: 217 33% 20%;
-    --ring: 199 89% 48%;
-    --radius: 0.5rem;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'JakartaSans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .font-sans {
-    font-family: 'Inter', system-ui, sans-serif;
-  }
-  .font-nepali {
-    font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
-  }
-  .font-mono {
-    font-family: 'JetBrains Mono', monospace;
-  }
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
 /* MapLibre styles */
@@ -90,22 +69,22 @@
   padding: 0;
   border-radius: 8px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
-  background: hsl(var(--card));
-  border: 1px solid hsl(var(--border));
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
 }
 
 .maplibregl-popup-close-button {
   font-size: 1.2rem;
   padding: 4px 8px;
-  color: hsl(var(--muted-foreground));
+  color: var(--color-text-muted);
   background: transparent;
   border: none;
   cursor: pointer;
 }
 
 .maplibregl-popup-close-button:hover {
-  background-color: hsl(var(--secondary));
-  color: hsl(var(--foreground));
+  background-color: var(--color-light-bg);
+  color: var(--color-text);
 }
 
 /* Custom scrollbar */
@@ -115,21 +94,22 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: hsl(var(--background));
+  background: var(--color-bg);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted));
+  background: var(--color-border);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground));
+  background: var(--color-text-muted);
 }
 
 /* Focus styles */
 *:focus-visible {
-  @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  outline: none;
+  box-shadow: 0 0 0 3px var(--color-gold-light);
 }
 
 /* Animations */
@@ -161,67 +141,37 @@
 }
 
 /* Hazard category colors */
-.hazard-earthquake { @apply bg-rose-500/20 text-rose-400 border-rose-500/30; }
-.hazard-flood { @apply bg-sky-500/20 text-sky-400 border-sky-500/30; }
-.hazard-landslide { @apply bg-amber-500/20 text-amber-400 border-amber-500/30; }
-.hazard-fire { @apply bg-orange-500/20 text-orange-400 border-orange-500/30; }
-.hazard-storm { @apply bg-indigo-500/20 text-indigo-400 border-indigo-500/30; }
-.hazard-lightning { @apply bg-yellow-500/20 text-yellow-400 border-yellow-500/30; }
-.hazard-hailstorm { @apply bg-violet-500/20 text-violet-400 border-violet-500/30; }
-.hazard-cold_wave { @apply bg-cyan-500/20 text-cyan-400 border-cyan-500/30; }
-.hazard-heat_wave { @apply bg-red-500/20 text-red-400 border-red-500/30; }
-.hazard-drought { @apply bg-stone-500/20 text-stone-400 border-stone-500/30; }
-.hazard-epidemic { @apply bg-pink-500/20 text-pink-400 border-pink-500/30; }
-.hazard-animal_attack { @apply bg-emerald-500/20 text-emerald-400 border-emerald-500/30; }
-.hazard-boat_capsize { @apply bg-teal-500/20 text-teal-400 border-teal-500/30; }
-.hazard-road_accident { @apply bg-gray-500/20 text-gray-400 border-gray-500/30; }
-.hazard-structural_collapse { @apply bg-zinc-500/20 text-zinc-400 border-zinc-500/30; }
-.hazard-chemical_spill { @apply bg-lime-500/20 text-lime-400 border-lime-500/30; }
-.hazard-radiation { @apply bg-fuchsia-500/20 text-fuchsia-400 border-fuchsia-500/30; }
-.hazard-avalanche { @apply bg-slate-500/20 text-slate-400 border-slate-500/30; }
-.hazard-glacial_lake_outburst { @apply bg-blue-500/20 text-blue-400 border-blue-500/30; }
-.hazard-other { @apply bg-neutral-500/20 text-neutral-400 border-neutral-500/30; }
+.hazard-earthquake { background: rgba(139, 69, 19, 0.2); color: #8B4513; border-color: rgba(139, 69, 19, 0.3); }
+.hazard-flood { background: rgba(30, 144, 255, 0.2); color: #1E90FF; border-color: rgba(30, 144, 255, 0.3); }
+.hazard-landslide { background: rgba(139, 115, 85, 0.2); color: #8B7355; border-color: rgba(139, 115, 85, 0.3); }
+.hazard-fire { background: rgba(255, 69, 0, 0.2); color: #FF4500; border-color: rgba(255, 69, 0, 0.3); }
+.hazard-storm { background: rgba(75, 0, 130, 0.2); color: #4B0082; border-color: rgba(75, 0, 130, 0.3); }
+.hazard-lightning { background: rgba(255, 215, 0, 0.2); color: #FFD700; border-color: rgba(255, 215, 0, 0.3); }
+.hazard-hailstorm { background: rgba(255, 105, 180, 0.2); color: #FF69B4; border-color: rgba(255, 105, 180, 0.3); }
+.hazard-cold_wave { background: rgba(0, 191, 255, 0.2); color: #00BFFF; border-color: rgba(0, 191, 255, 0.3); }
+.hazard-heat_wave { background: rgba(255, 0, 0, 0.2); color: #FF0000; border-color: rgba(255, 0, 0, 0.3); }
+.hazard-drought { background: rgba(255, 140, 0, 0.2); color: #FF8C00; border-color: rgba(255, 140, 0, 0.3); }
+.hazard-epidemic { background: rgba(128, 0, 128, 0.2); color: #800080; border-color: rgba(128, 0, 128, 0.3); }
+.hazard-animal_attack { background: rgba(34, 139, 34, 0.2); color: #228B22; border-color: rgba(34, 139, 34, 0.3); }
+.hazard-boat_capsize { background: rgba(0, 206, 209, 0.2); color: #00CED1; border-color: rgba(0, 206, 209, 0.3); }
+.hazard-road_accident { background: rgba(255, 99, 71, 0.2); color: #FF6347; border-color: rgba(255, 99, 71, 0.3); }
+.hazard-structural_collapse { background: rgba(105, 105, 105, 0.2); color: #696969; border-color: rgba(105, 105, 105, 0.3); }
+.hazard-chemical_spill { background: rgba(50, 205, 50, 0.2); color: #32CD32; border-color: rgba(50, 205, 50, 0.3); }
+.hazard-radiation { background: rgba(255, 255, 0, 0.2); color: #FFFF00; border-color: rgba(255, 255, 0, 0.3); }
+.hazard-avalanche { background: rgba(255, 255, 255, 0.2); color: #FFFFFF; border-color: rgba(255, 255, 255, 0.3); }
+.hazard-glacial_lake_outburst { background: rgba(0, 191, 255, 0.2); color: #00BFFF; border-color: rgba(0, 191, 255, 0.3); }
+.hazard-other { background: rgba(128, 128, 128, 0.2); color: #808080; border-color: rgba(128, 128, 128, 0.3); }
 
 /* Urgency colors */
-.urgency-critical { @apply bg-rose-500/20 text-rose-400 border-rose-500/30; }
-.urgency-high { @apply bg-orange-500/20 text-orange-400 border-orange-500/30; }
-.urgency-moderate { @apply bg-amber-500/20 text-amber-400 border-amber-500/30; }
-.urgency-low { @apply bg-sky-500/20 text-sky-400 border-sky-500/30; }
+.urgency-critical { background: rgba(220, 38, 38, 0.2); color: #DC2626; border-color: rgba(220, 38, 38, 0.3); }
+.urgency-high { background: rgba(234, 88, 12, 0.2); color: #EA580C; border-color: rgba(234, 88, 12, 0.3); }
+.urgency-moderate { background: rgba(202, 138, 4, 0.2); color: #CA8A04; border-color: rgba(202, 138, 4, 0.3); }
+.urgency-low { background: rgba(22, 163, 74, 0.2); color: #16A34A; border-color: rgba(22, 163, 74, 0.3); }
 
 /* Status colors */
-.status-pending { @apply bg-slate-500/20 text-slate-400 border-slate-500/30; }
-.status-ai_processing { @apply bg-indigo-500/20 text-indigo-400 border-indigo-500/30; }
-.status-ai_complete { @apply bg-violet-500/20 text-violet-400 border-violet-500/30; }
-.status-under_verification { @apply bg-amber-500/20 text-amber-400 border-amber-500/30; }
-.status-verified { @apply bg-emerald-500/20 text-emerald-400 border-emerald-500/30; }
-.status-rejected { @apply bg-rose-500/20 text-rose-400 border-rose-500/30; }
-
-/* Glass morphism */
-.glass {
-  @apply bg-card/80 backdrop-blur-md border border-border/50;
-}
-
-.glass-strong {
-  @apply bg-card/90 backdrop-blur-lg border border-border/60;
-}
-
-/* Grid pattern background */
-.bg-grid-pattern {
-  background-image:
-    linear-gradient(hsl(var(--border)) 1px, transparent 1px),
-    linear-gradient(90deg, hsl(var(--border)) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-/* Glow effects */
-.glow-primary {
-  box-shadow: 0 0 20px hsl(var(--primary) / 0.3), 0 0 40px hsl(var(--primary) / 0.1);
-}
-
-.glow-critical {
-  box-shadow: 0 0 20px hsl(var(--destructive) / 0.3), 0 0 40px hsl(var(--destructive) / 0.1);
-}
-
-.glow-warning {
-  box-shadow: 0 0 20px hsl(var(--warning) / 0.3), 0 0 40px hsl(var(--warning) / 0.1);
-}
+.status-pending { background: rgba(100, 116, 139, 0.2); color: #64748B; border-color: rgba(100, 116, 139, 0.3); }
+.status-ai_processing { background: rgba(99, 102, 241, 0.2); color: #6366F1; border-color: rgba(99, 102, 241, 0.3); }
+.status-ai_complete { background: rgba(139, 92, 246, 0.2); color: #8B5CF6; border-color: rgba(139, 92, 246, 0.3); }
+.status-under_verification { background: rgba(202, 138, 4, 0.2); color: #CA8A04; border-color: rgba(202, 138, 4, 0.3); }
+.status-verified { background: rgba(16, 185, 129, 0.2); color: #10B981; border-color: rgba(16, 185, 129, 0.3); }
+.status-rejected { background: rgba(220, 38, 38, 0.2); color: #DC2626; border-color: rgba(220, 38, 38, 0.3); }

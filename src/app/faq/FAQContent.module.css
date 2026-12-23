@@ -1,0 +1,161 @@
+.faqHero {
+  text-align: center;
+  padding: 75px 20px 35px;
+}
+
+.heroContent {
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+.heroEyebrow {
+  color: #c49b2b;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.heroTitle {
+  font-size: 42px;
+  color: #102b50;
+  margin-bottom: 12px;
+}
+
+.heroTitleSpan {
+  color: #c49b2b;
+}
+
+.heroTagline {
+  font-size: 14px;
+  color: #718096;
+  font-weight: 400;
+}
+
+.faqSection {
+  padding: 0 20px;
+}
+
+.faqContainer {
+  max-width: 850px;
+  margin: 35px auto 100px;
+  padding: 0 20px;
+}
+
+.faqItem {
+  background: white;
+  margin-bottom: 15px;
+  border: 1px solid #e4eaf1;
+  border-radius: 9px;
+  overflow: hidden;
+  transition: 0.3s;
+}
+
+.faqItem:hover {
+  border-color: #e3c35e;
+}
+
+.faqQuestion {
+  width: 100%;
+  padding: 22px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  color: #102b50;
+}
+
+.faqQuestionSpan {
+  color: #c49b2b;
+  font-size: 23px;
+  transition: 0.3s;
+  margin-left: 15px;
+}
+
+.faqAnswer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+
+.faqAnswerParagraph {
+  padding: 0 25px 22px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: #718096;
+}
+
+.faqItemActive .faqAnswer {
+  max-height: 200px;
+}
+
+.faqItemActive .faqQuestionSpan {
+  transform: rotate(45deg);
+}
+
+.faqHelp {
+  background: #102b50;
+  padding: 45px 20px;
+  text-align: center;
+  color: white;
+}
+
+.faqHelpTitle {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.faqHelpTitleSpan {
+  color: #ffd45a;
+}
+
+.faqHelpParagraph {
+  color: #cbd5e1;
+  font-size: 13px;
+  margin-bottom: 22px;
+}
+
+.faqHelpLink {
+  display: inline-block;
+  background: #ffd45a;
+  color: #102b50;
+  padding: 11px 25px;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.faqHelpLink:hover {
+  background: white;
+}
+
+.faqFooter {
+  background: #0b203b;
+  color: #9eafc4;
+  text-align: center;
+  padding: 22px;
+  font-size: 12px;
+}
+
+@media (max-width: 650px) {
+  .heroTitle {
+    font-size: 32px;
+  }
+
+  .faqQuestion {
+    font-size: 13px;
+    padding: 18px;
+  }
+
+  .faqAnswerParagraph {
+    padding: 0 18px 18px;
+  }
+}

@@ -1,0 +1,116 @@
+.navbar {
+  border-bottom: 1px solid rgb(116, 116, 116);
+  display: flex;
+  color: rgb(33, 33, 33);
+  font-family: 'JakartaSans';
+  font-size: 15px;
+  height: 80px;
+  background-color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: 15px;
+  border: none;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.active {
+  border-bottom: 2px solid rgb(251, 202, 76);
+  padding-bottom: 6px;
+}
+
+.logo {
+  color: bisque;
+  font-family: 'Oswald';
+  font-size: 40px;
+  background-color: rgb(0, 26, 69);
+  border-radius: 10px;
+  border: none;
+  width: 180px;
+  text-align: center;
+  letter-spacing: 5px;
+}
+
+.logoLink {
+  text-decoration: none;
+  color: bisque;
+}
+
+.navLinks {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+}
+
+.navLink {
+  text-decoration: none;
+  color: rgb(33, 33, 33);
+  font-size: 15px;
+  font-family: 'JakartaSans';
+}
+
+.navLink:hover,
+.active {
+  color: #d7a928;
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.btnPrimary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  background-color: rgb(251, 202, 76);
+  color: rgb(0, 26, 69);
+  padding: 10px;
+  border-radius: 4px;
+  margin: 5px;
+  text-decoration: none;
+}
+
+.bellIcon {
+  width: 20px;
+  height: 20px;
+}
+
+.navActionLink {
+  text-decoration: none;
+  color: rgb(33, 33, 33);
+  font-size: 15px;
+  font-family: 'JakartaSans';
+}
+
+.navActionLink:hover {
+  color: #d7a928;
+}
+
+@media(max-width: 900px) {
+  .navbar {
+    height: auto;
+    padding: 18px 5%;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .navLinks {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 17px;
+    flex-wrap: wrap;
+  }
+  .navLinks a {
+    font-size: 12px;
+  }
+  .navActions {
+    gap: 12px;
+  }
+  .btnPrimary {
+    font-size: 11px;
+    padding: 9px 12px;
+  }
+}
