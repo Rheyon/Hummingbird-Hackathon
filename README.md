@@ -139,7 +139,6 @@ Open http://localhost:3000 — redirects to `/dashboard`.
 │   └── demo/                         # Demo documentation & screenshots
 ├── tests/                            # Test files
 └── Configuration files (root):
-    ├── vercel.ts                     # Vercel project configuration
     ├── next.config.js                # Next.js configuration
     ├── tsconfig.json                 # TypeScript configuration
     ├── tailwind.config.ts            # Tailwind CSS configuration
@@ -230,23 +229,7 @@ JEEVAN Backend → Verification Engine → Alert Queue → OpenClaw → SMS Prov
 - Phone numbers & recipient information protected
 - **Planned SMS functionality is clearly distinguished from implemented Discord webhook notifications**
 
----
 
-## ☁️ Vercel Deployment (Production Ready)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Rheyon/Hummingbird-Hackathon&env=NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,SUPABASE_SERVICE_ROLE_KEY&envDescription=Required%20Supabase%20credentials%20for%20data%20persistence&envLink=https://supabase.com/dashboard)
-
-### Prerequisites
-
-1. **Supabase Project** — Create at https://supabase.com/dashboard
-   - Run `src/lib/supabase/schema.sql` in Supabase SQL Editor
-   - Get credentials from Settings → API
-
-2. **Vercel Account** — https://vercel.com
-
-3. **GitHub Repository** — Already linked: `Rheyon/Hummingbird-Hackathon`
-
-### Environment Variables (Vercel Project Settings)
 
 | Variable | Required | Description |
 |----------|:--------:|-------------|
