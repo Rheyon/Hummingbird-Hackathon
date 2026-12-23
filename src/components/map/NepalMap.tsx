@@ -207,7 +207,7 @@ export function NepalMap({
       id: 'incidents-label',
       type: 'symbol',
       source: 'incidents',
-      filter: ['in', ['get', 'urgency'], 'CRITICAL', 'HIGH'] as any,
+      filter: ['in', 'urgency', 'CRITICAL', 'HIGH'] as any,
       layout: {
         'text-field': ['get', 'title'],
         'text-font': ['Noto Sans Devanagari Regular', 'Inter Regular'],
@@ -486,6 +486,16 @@ export function NepalMap({
 
       initialMap.on('error', (e) => {
         console.error('Map error:', e);
+        console.error('Map error details:', {
+          type: e.type,
+          sourceId: e.sourceId,
+          target: e.target,
+          error: e.error?.message || e.error?.name || e.error,
+          errorStack: e.error?.stack,
+          isSourceLoaded: e.isSourceLoaded,
+          tile: e.tile ? { coords: e.tile.coords, state: e.tile.state } : null,
+          message: e.message
+        });
         if (!mounted) return;
         Promise.resolve().then(() => setMapError('Failed to load map'));
       });
