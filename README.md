@@ -20,13 +20,17 @@ A 3-day hackathon project demonstrating an end-to-end disaster intelligence plat
 
 ---
 
-## 👥 Our Team
 
-| Name | Role |
-|------|------|
+## 👥  Our Team
+
+| Member | Role |
+|---|---|
 | **Rheyon Joshi** | ML Engineer |
 | **Ishreya Manandhar** | Coder |
 | **Aayam Neupane** | Presentation Specialist |
+| **Asal Lamixhane** | Researcher |
+
+
 
 ---
 
